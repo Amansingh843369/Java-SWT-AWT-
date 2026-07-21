@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" scroll="smooth">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Focus Media - Digital Marketing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0A1727',
+                        'brand-orange': '#FF5E14',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        /* Carousel Transitions */
+        .carousel-slide {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+    </style>
+  </head>
+  <body class=" text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+
+
+
+
+
+
+
+    
+
+
+    <!-- TOP BAR (Dark Navy) -->
+    <div class="bg-[#03152e] text-white py-2.5 px-4 text-xs font-medium">
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-0">
+        <!-- Call Us -->
+        <div class="flex items-center gap-2">
+          <i class="far fa-square text-[10px] text-gray-300"></i>
+          <span>Call Us: +88 123 456 789</span>
+        </div>
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4 text-xs">
+          <a href="#" class="hover:text-[#ff5500] transition"><i
+              class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-[#ff5500] transition"><i
+              class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-[#ff5500] transition"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="hover:text-[#ff5500] transition"><i
+              class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE BAR (Slanted Orange Logo + Info) -->
+    <div class="bg-white relative overflow-hidden border-b border-gray-100">
+      <!-- Slanted Orange Left Background -->
+      <div
+        class="absolute inset-y-0 left-0 w-full sm:w-[50%] md:w-[35%] lg:w-[32%] bg-[#ff5500] [clip-path:polygon(0_0,100%_0,83%_100%,0_100%)] z-0"></div>
+
+      <div
+        class="max-w-7xl mx-auto flex justify-between items-center relative z-10 px-4 py-4 min-h-[85px]">
+
+        <!-- Logo Section (Inside Orange Area) -->
+        <div class="flex items-center gap-3 pl-2 sm:pl-4">
+          <!-- Factory Badge -->
+          <div
+            class="bg-[#ffcc00] text-gray-900 w-11 h-11 rounded-full flex items-center justify-center shadow-inner">
+            <i class="fas fa-industry text-lg"></i>
+          </div>
+          <!-- Brand Name -->
+          <span
+            class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">City Focus media</span>
+        </div>
+
+        <!-- Info Boxes (Right Side) -->
+        <div class="hidden md:flex items-center gap-8 lg:gap-12">
+          <!-- Location -->
+          <div class="flex items-center gap-3">
+            <i class="far fa-map text-2xl text-gray-400"></i>
+            <div class="text-xs sm:text-sm">
+              <p class="font-medium text-gray-800">121 Maxwell Farm Road,</p>
+              <p class="text-gray-500">Washington DC, USA</p>
+            </div>
+          </div>
+          <!-- Email -->
+          <div class="flex items-center gap-3">
+            <i class="far fa-envelope text-2xl text-gray-400"></i>
+            <div class="text-xs sm:text-sm">
+              <p class="font-medium text-gray-800">Send us a mail</p>
+              <p class="text-gray-500">mail@domain.com</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <div class="max-w-7xl mx-auto w-full px-0 sm:px-4 relative z-50">
+      <div class="bg-[#03152e] flex justify-between items-stretch shadow-xl">
+
+        <!-- Navigation Links -->
+        <nav
+          class="hidden lg:flex items-center gap-7 px-8 py-4 text-sm font-semibold text-white">
+          <a href="#" class="text-[#ff5500]">Home</a>
+          <a href="#" class="hover:text-[#ff5500] transition">About</a>
+          <a href="#" class="hover:text-[#ff5500] transition">Services</a>
+          <a href="#" class="hover:text-[#ff5500] transition">Project</a>
+          <a href="#" class="hover:text-[#ff5500] transition">Gallery</a>
+          <a href="#"
+            class="hover:text-[#ff5500] transition flex items-center gap-1">
+            Blog <i class="fas fa-chevron-down text-[10px]"></i>
+          </a>
+          <a href="#"
+            class="hover:text-[#ff5500] transition flex items-center gap-1">
+            Templates <i class="fas fa-chevron-down text-[10px]"></i>
+          </a>
+          <a href="#" class="hover:text-[#ff5500] transition">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="lg:hidden flex items-center px-6 py-4 text-white">
+          <button><i class="fas fa-bars text-xl"></i></button>
+        </div>
+
+        <!-- Get a Quote Button -->
+        <a href="#"
+          class="bg-[#ff5500] hover:bg-orange-600 transition text-white font-bold px-8 py-4 flex items-center justify-center min-w-[180px] text-sm">
+          Get a Quote
+        </a>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+    <!-- HERO CAROUSEL SECTION -->
+    <div
+      class="relative h-[600px] lg:h-[750px] w-full bg-gray-900 overflow-hidden">
+
+      <!-- Slide 1: Digital Strategy -->
+      <div class="carousel-slide active w-full h-full bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1763568258255-3072dd4579a7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTAyfHxkaWdpdGFsJTIwbWFya2V0aW5nJTIwc2VydmljZXN8ZW58MHwwfDJ8fHww');">
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-brand-navy/60"></div>
+        <!-- Content -->
+        <div
+          class="absolute inset-0 flex flex-col justify-center items-center text-center px-4 pt-16">
+          <h3
+            class="text-white tracking-widest text-sm font-semibold mb-4 uppercase">Strategic
+            Marketing</h3>
+          <h2
+            class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-8 drop-shadow-lg">
+            Moving Your Digital<br>Presence Forward
+          </h2>
+          <a href="#"
+            class="bg-white text-brand-navy font-bold py-3 px-8 rounded-full hover:bg-brand-orange hover:text-white transition duration-300 shadow-lg">
+            Read More
+          </a>
+        </div>
+      </div>
+
+      <!-- Slide 2: SEO & Analytics -->
+      <div class="carousel-slide w-full h-full bg-cover bg-center"
+        style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="absolute inset-0 bg-brand-navy/60"></div>
+        <div
+          class="absolute inset-0 flex flex-col justify-center items-center text-center px-4 pt-16">
+          <h3
+            class="text-white tracking-widest text-sm font-semibold mb-4 uppercase">Data
+            Driven Results</h3>
+          <h2
+            class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-8 drop-shadow-lg">
+            Dominate Search Engines<br>& Analytics
+          </h2>
+          <a href="#"
+            class="bg-white text-brand-navy font-bold py-3 px-8 rounded-full hover:bg-brand-orange hover:text-white transition duration-300 shadow-lg">
+            Explore Services
+          </a>
+        </div>
+      </div>
+
+      <!-- Slide 3: Social Media Growth -->
+      <div class="carousel-slide w-full h-full bg-cover bg-center"
+        style="background-image: url('https://plus.unsplash.com/premium_photo-1681841957049-37fed0a9ba55?q=80&w=1187&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="absolute inset-0 bg-brand-navy/60"></div>
+        <div
+          class="absolute inset-0 flex flex-col justify-center items-center text-center px-4 pt-16">
+          <h3
+            class="text-white tracking-widest text-sm font-semibold mb-4 uppercase">Creative
+            Campaigns</h3>
+          <h2
+            class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-8 drop-shadow-lg">
+            Engage Your Audience<br>Like Never Before
+          </h2>
+          <a href="#"
+            class="bg-white text-brand-navy font-bold py-3 px-8 rounded-full hover:bg-brand-orange hover:text-white transition duration-300 shadow-lg">
+            Start Today
+          </a>
+        </div>
+      </div>
+
+      <!-- Carousel Indicators (Dots) -->
+      <div class="absolute bottom-8 w-full flex justify-center gap-2 z-20">
+        <button
+          class="dot w-3 h-3 rounded-full bg-brand-orange transition-colors"
+          onclick="goToSlide(0)"></button>
+        <button class="dot w-3 h-3 rounded-full bg-white transition-colors"
+          onclick="goToSlide(1)"></button>
+        <button class="dot w-3 h-3 rounded-full bg-white transition-colors"
+          onclick="goToSlide(2)"></button>
+      </div>
+    </div>
+
+    <!-- Carousel Logic -->
+    <script>
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function goToSlide(n) {
+            // Remove active class from current
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('bg-brand-orange');
+            dots[currentSlide].classList.add('bg-white');
+            
+            // Update current slide index
+            currentSlide = (n + slides.length) % slides.length;
+            
+            // Add active class to new
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.remove('bg-white');
+            dots[currentSlide].classList.add('bg-brand-orange');
+            
+            resetInterval();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000); // Change image every 5 seconds
+        }
+
+        // Initialize autoplay
+        resetInterval();
+    </script>
+  </body>
+</html>
