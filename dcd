@@ -1,0 +1,50 @@
+[33mcommit a257b6172afca7e08c4a6098722ea29185679f31[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;32mpop[m[33m)[m
+Author: [aman singh] <[singhaman843369@gmail.com]>
+Date:   Tue Jul 21 14:50:40 2026 +0530
+
+    deeeeeeeeeeeee
+
+ 6.png | Bin [31m919249[m -> [32m0[m bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+[33mcommit 0a8a88372f09ca84de1d329c35164b34e94903ae[m
+Author: [aman singh] <[singhaman843369@gmail.com]>
+Date:   Tue Jul 21 14:49:25 2026 +0530
+
+    fffgegr
+
+ c.html | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[33mcommit 0b1d3d992bf42573e510c8a086d306e7839018ec[m
+Author: [aman singh] <[singhaman843369@gmail.com]>
+Date:   Tue Jul 21 14:46:13 2026 +0530
+
+    commmit hua kya be
+
+ a.html | 6 [32m++[m[31m----[m
+ b.html | 2 [32m+[m[31m-[m
+ c.html | 2 [31m--[m
+ 3 files changed, 3 insertions(+), 7 deletions(-)
+
+[33mcommit 39bbaccc165ecca9d168621afc54bd91b1729ad5[m[33m ([m[1;31morigin/pop[m[33m)[m
+Author: [aman singh] <[singhaman843369@gmail.com]>
+Date:   Tue Jul 21 13:54:07 2026 +0530
+
+    hello bhai
+
+ a.html | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[33mcommit 1712b408e594e2e3478bfd5112579ad6adde0dbe[m
+Author: Aman  Singh <pmfpu@deltajohnsons.com>
+Date:   Tue Jul 21 13:48:53 2026 +0530
+
+    aman singh pushes
+
+ 6.png      |  Bin [31m0[m -> [32m919249[m bytes
+ a.html     |  282 [32m+++++++++++[m
+ b.html     | 1373 [32m++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ c.html     |   64 [32m+++[m
+ index.html | 1645 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ 5 files changed, 3364 insertions(+)
