@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c3f1c" />
+    <meta name="description"
+      content="Ayusar Wellness — Personal diet plans, weight management & rejuvenating detox camps rooted in Ayurveda, Naturopathy & holistic nutrition." />
+    <title>Ayusar Wellness | Transform Your Health Naturally</title>
+
+    <!-- Preconnect = faster CDN handshake -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Arial','sans-serif'],
+            display: ['Arial']
+          },
+          colors: {
+            ink: '#1c1c1c',
+            leaf: {50:'#f1f8f1',100:'#dcefdc',200:'#b9dcb9',300:'#8cc48f',400:'#5fa862',500:'#3e8e41',600:'#2f6b2f',700:'#245224',800:'#1c3f1c',900:'#143014'},
+            gold: {50:'#fcf8ec',100:'#f7ecc6',200:'#efd98c',300:'#e6c25a',400:'#dca92f',500:'#cf9416',600:'#a8740f',700:'#82570c'}
+          },
+          keyframes: {
+            float:      {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-14px)'}},
+            floatSlow:  {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-22px)'}},
+            bounceSoft: {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(8px)'}},
+            wiggle:     {'0%,100%':{transform:'rotate(0)'},'25%':{transform:'rotate(4deg)'},'75%':{transform:'rotate(-4deg)'}},
+            pulseGlow:  {'0%,100%':{opacity:'.45',transform:'scale(1)'},'50%':{opacity:'.8',transform:'scale(1.06)'}},
+            slideDown:  {from:{transform:'translateY(-100%)'},to:{transform:'translateY(0)'}}
+          },
+          animation: {
+            'float':'float 6s ease-in-out infinite',
+            'float-d':'float 6s ease-in-out 2s infinite',
+            'float-slow':'floatSlow 8s ease-in-out infinite',
+            'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+            'wiggle':'wiggle 7s ease-in-out infinite',
+            'spin-slow':'spin 26s linear infinite',
+            'pulse-glow':'pulseGlow 4.5s ease-in-out infinite',
+            'slide-down':'slideDown .6s ease-out'
+          }
+        }
+      }
+    }
+  </script>
+
+    <style>
+    html{scroll-padding-top:84px}
+    body{-webkit-tap-highlight-color:transparent}
+    ::-webkit-scrollbar{width:9px}
+    ::-webkit-scrollbar-track{background:#f1f8f1}
+    ::-webkit-scrollbar-thumb{background:#2f6b2f;border-radius:9px}
+
+    /* Scroll reveal */
+    .reveal{opacity:0;transform:translateY(48px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+    .reveal-l{opacity:0;transform:translateX(-60px);transition:opacity .7s ease-out,transform .7s ease-out}
+    .reveal-r{opacity:0;transform:translateX(60px);transition:opacity .7s ease-out,transform .7s ease-out}
+    .reveal.on,.reveal-l.on,.reveal-r.on{opacity:1;transform:none}
+    .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+    .d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+    .gradient-gold{background:linear-gradient(90deg,#e6c25a,#dca92f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .glass{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12)}
+    .card{transition:transform .3s ease,box-shadow .3s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 24px 48px -12px rgba(20,48,20,.18)}
+
+    .mobile-menu{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .mobile-menu.open{max-height:420px}
+
+    /* Keep mobile buttery-smooth: kill heavy blur + parallax-friendly */
+    @media (max-width:640px){ .blob-hide{display:none} }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{animation:none!important;transition-duration:.001ms!important}
+      .reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
+    }
+  </style>
+  </head>
+
+  <body class="font-sans antialiased text-ink bg-white overflow-x-hidden">
+
+    <!-- ============ HIDDEN SVG SPRITE (logo + icons, parsed once) ============ -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true"
+      focusable="false">
+      <!-- LOGO (recreated from your brand mark) -->
+      <symbol id="ayusar-logo" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#ececec"
+          stroke-width="2" />
+        <!-- sparkles -->
+        <g fill="#e6c25a">
+          <path transform="translate(52 52) scale(12)"
+            d="M0 -1C0 -.2 .2 0 1 0C.2 0 0 .2 0 1C0 .2 -.2 0 -1 0C-.2 0 0 -.2 0 -1Z" />
+          <path transform="translate(36 76) scale(6)"
+            d="M0 -1C0 -.2 .2 0 1 0C.2 0 0 .2 0 1C0 .2 -.2 0 -1 0C-.2 0 0 -.2 0 -1Z" />
+          <path transform="translate(152 86) scale(7)"
+            d="M0 -1C0 -.2 .2 0 1 0C.2 0 0 .2 0 1C0 .2 -.2 0 -1 0C-.2 0 0 -.2 0 -1Z" />
+          <path transform="translate(165 60) scale(4)"
+            d="M0 -1C0 -.2 .2 0 1 0C.2 0 0 .2 0 1C0 .2 -.2 0 -1 0C-.2 0 0 -.2 0 -1Z" />
+        </g>
+        <!-- golden arc -->
+        <path d="M58 86 A44 44 0 0 1 142 86" fill="none" stroke="#cf9416"
+          stroke-width="6" stroke-linecap="round" />
+        <!-- head -->
+        <circle cx="100" cy="70" r="11" fill="#cf9416" />
+        <!-- raised arms / gold petals -->
+        <path d="M98 96 C90 82 82 74 76 73 C80 86 88 94 98 100 Z"
+          fill="#dca92f" />
+        <path d="M102 96 C110 82 118 74 124 73 C120 86 112 94 102 100 Z"
+          fill="#dca92f" />
+        <!-- torso -->
+        <path d="M100 82 L93 100 L100 106 L107 100 Z" fill="#cf9416" />
+        <!-- green leaves (open book) -->
+        <path d="M98 104 C82 97 62 97 48 104 C64 111 84 110 98 108 Z"
+          fill="#2f6b2f" />
+        <path d="M98 109 C82 113 60 119 48 128 C66 130 86 121 98 113 Z"
+          fill="#3e8e41" />
+        <path d="M102 104 C118 97 138 97 152 104 C136 111 116 110 102 108 Z"
+          fill="#2f6b2f" />
+        <path d="M102 109 C118 113 140 119 152 128 C134 130 114 121 102 113 Z"
+          fill="#3e8e41" />
+        <!-- wordmark -->
+        <text x="100" y="152" text-anchor="middle"
+          font-family="Georgia,'Times New Roman',serif" font-size="34"
+          font-weight="700" fill="#1c1c1c">Ayusar</text>
+        <line x1="56" y1="170" x2="76" y2="170" stroke="#cf9416"
+          stroke-width="2" />
+        <text x="100" y="174" text-anchor="middle"
+          font-family="system-ui,sans-serif" font-size="11" letter-spacing="3"
+          font-weight="700" fill="#a8740f">WELLNESS</text>
+        <line x1="124" y1="170" x2="144" y2="170" stroke="#cf9416"
+          stroke-width="2" />
+      </symbol>
+
+      <!-- ICONS (inline = no icon-font download) -->
+      <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round"><path
+            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path
+            d="M2 21c0-3 1.85-5.36 5.08-6" /></g></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round"><polyline
+            points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline
+            points="16 17 22 17 22 11" /></g></symbol>
+      <symbol id="i-tent" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round"><path d="M3.5 21 14 3" /><path
+            d="M20.5 21 10 3" /><path d="M15.5 21 12 15l-3.5 6" /><path
+            d="M2 21h20" /></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"
+          fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round"><line x1="5" y1="12" x2="19"
+            y2="12" /><polyline points="12 5 19 12 12 19" /></g></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor"
+          d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.12 5.11a.56.56 0 0 0 .48.35l5.52.44c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .47-.35Z" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none"
+          stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M2.25 6.75c0 8.28 6.72 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.37c0-.52-.35-.97-.85-1.09l-4.42-1.11a1.13 1.13 0 0 0-1.17.42l-.97 1.29a1.5 1.5 0 0 1-1.21.38 12.04 12.04 0 0 1-7.14-7.14 1.5 1.5 0 0 1 .38-1.21l1.29-.97c.36-.27.53-.73.42-1.17L6.96 3.1A1.13 1.13 0 0 0 5.87 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5Z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round"><rect x="2.25" y="4.5" width="19.5"
+            height="15" rx="2.25" /><path
+            d="m21.75 6.75-9.27 5.7a.94.94 0 0 1-.96 0L2.25 6.75" /></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none"
+          stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          stroke-linejoin="round"><path
+            d="M19.5 10.5c0 7.14-7.5 11.25-7.5 11.25S4.5 17.64 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /><circle
+            cx="12" cy="10.5" r="3" /></g></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor"
+          d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.49-8.42" /></symbol>
+    </svg>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav id="navbar"
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 animate-slide-down">
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-6 py-3 flex items-center justify-between">
+       <a href="#home" aria-label="Ayusar Wellness home"
+  class="flex items-center gap-2.5 shrink-0">
+  <svg class="h-14 w-14 sm:h-16 sm:w-16 drop-shadow-sm"
+    aria-hidden="true"><use href="#ayusar-logo" /></svg>
+</a>
+        <div class="hidden md:flex items-center gap-7 lg:gap-8">
+          <a href="#home"
+            class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Home</a>
+             <a href="#about"
+            class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">About</a>
+          <a href="#services"
+            class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Services</a>
+          <a href="#camps"
+            class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Camps</a>
+          
+          <a href="#contact"
+            class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Contact</a>
+          <a href="#contact"
+            class="px-5 py-2.5 bg-gold-400 text-ink rounded-full text-sm font-bold shadow-lg hover:bg-gold-300 hover:scale-105 active:scale-95 transition-all">Book
+            Free Consultation</a>
+        </div>
+        <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+          class="md:hidden text-2xl   w-10 h-10 grid place-items-center">☰</button>
+      </div>
+      <div id="mobileMenu" class="mobile-menu md:hidden bg-white shadow-xl">
+        <a href="#home"
+          class="block px-6 py-3 text-gray-700 hover:bg-leaf-50 m-link">Home</a>
+        <a href="#services"
+          class="block px-6 py-3 text-gray-700 hover:bg-leaf-50 m-link">Services</a>
+        <a href="#camps"
+          class="block px-6 py-3 text-gray-700 hover:bg-leaf-50 m-link">Camps</a>
+        <a href="#about"
+          class="block px-6 py-3 text-gray-700 hover:bg-leaf-50 m-link">About</a>
+        <a href="#contact"
+          class="block px-6 py-3 text-gray-700 hover:bg-leaf-50 m-link">Contact</a>
+        <a href="#contact"
+          class="block mx-6 my-3 text-center px-5 py-3 bg-gold-400 text-ink rounded-full font-bold m-link">Book
+          Free Consultation</a>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="home"
+      class="relative min-h-screen flex items-center overflow-hidden bg-leaf-900">
+
+      <!-- Base image (always visible = instant paint + mobile background) -->
+      <div class="absolute inset-0 kenburns bg-cover bg-center"
+        style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=75')"></div>
+
+      <!-- Background video (loads ONLY on desktop via JS) -->
+      <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover"
+        muted loop autoplay playsinline preload="metadata"
+        aria-hidden="true"></video>
+
+      <!-- Elegant overlays for brand + readability -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-leaf-900/95 via-leaf-900/80 to-leaf-800/55"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-leaf-900 via-transparent to-leaf-900/70"></div>
+      <div class="absolute inset-0"
+        style="background:radial-gradient(120% 85% at 72% 28%, transparent 38%, rgba(20,48,20,.6) 100%)"></div>
+
+      <!-- Floating decorative sparkles -->
+      <svg
+        class="absolute top-28 left-1/2 w-6 h-6 text-gold-300/70 animate-float-d hidden sm:block"
+        aria-hidden="true"><use href="#i-star" /></svg>
+      <svg
+        class="absolute bottom-40 left-16 w-5 h-5 text-gold-200/60 animate-float-slow hidden sm:block"
+        aria-hidden="true"><use href="#i-star" /></svg>
+
+      <!-- CONTENT -->
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 w-full py-28 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- LEFT: copy (7 cols) -->
+        <div class="lg:col-span-7 max-w-2xl">
+
+          <div class="hero-anim ha2 flex items-center gap-3 mb-4">
+            <span class="h-px w-10 bg-gold-400/70"></span>
+            <span
+              class="text-gold-300 text-xs font-bold tracking-[0.25em] uppercase">Wellness,
+              Redefined</span>
+          </div>
+
+          <h1
+            class="hero-anim ha2 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] mb-6">
+            Transform Your Health<br>
+            <span class="gradient-gold italic">Naturally.</span>
+          </h1>
+
+          <p
+            class="hero-anim ha3 text-base sm:text-lg text-leaf-100/90 mb-9 leading-relaxed max-w-xl">
+            Personalized diet plans &amp; rejuvenating detox camps — guiding you
+            toward a healthier, happier and more energetic life through the
+            body's own healing wisdom.
+          </p>
+
+          <div class="hero-anim ha4 flex flex-wrap gap-3 sm:gap-4">
+            <a href="#contact"
+              class="group inline-flex items-center gap-2 px-7 py-3.5 bg-gold-400 text-ink rounded-full font-bold text-base shadow-xl hover:bg-gold-300 hover:scale-105 active:scale-95 transition-all">
+              Book Free Consultation
+              <svg
+                class="w-4 h-4 transition-transform group-hover:translate-x-1"><use
+                  href="#i-arrow" /></svg>
+            </a>
+            <a href="#services"
+              class="inline-flex items-center gap-2 px-7 py-3.5 glass text-white rounded-full font-semibold text-base hover:bg-white/15 hover:scale-105 active:scale-95 transition-all">
+              Explore Programs
+            </a>
+          </div>
+
+          <!-- Stats with elegant dividers -->
+          <div class="hero-anim ha5 flex gap-6 sm:gap-8 mt-12">
+            <div><div
+                class="font-display text-2xl sm:text-3xl font-bold text-white">500+</div><div
+                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Happy
+                Clients</div></div>
+            <div class="w-px bg-white/15"></div>
+            <div><div
+                class="font-display text-2xl sm:text-3xl font-bold text-white">50+</div><div
+                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Detox
+                Camps</div></div>
+            <div class="w-px bg-white/15"></div>
+            <div><div
+                class="font-display text-2xl sm:text-3xl font-bold text-white">5+</div><div
+                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Years
+                Experience</div></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: floating elegant image collage (5 cols, desktop) -->
+        <div
+          class="hero-anim ha4 hidden lg:block lg:col-span-5 relative h-[30rem]">
+
+          <!-- soft glow + dashed ring behind -->
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-gold-400/15 blur-3xl animate-pulse-glow"></div>
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[24rem] h-[24rem] rounded-full border border-gold-300/20 border-dashed animate-spin-slow"></div>
+
+          <!-- Large card: meditation -->
+          <div
+            class="imgcard absolute right-1 top-4 w-72 h-96 rounded-[2rem] overflow-hidden ring-1 ring-white/20 animate-float">
+            <img
+              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=75"
+              alt="Meditation in nature" loading="eager" decoding="async"
+              class="w-full h-full object-cover"
+              onerror="this.closest('.imgcard').style.display='none'">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-leaf-900/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p
+                class="text-gold-300 text-xs font-bold tracking-widest uppercase">Detox
+                &amp; Rejuvenate</p>
+              <p class="text-white font-display text-lg font-semibold">Mindful
+                Healing Camps</p>
+            </div>
+          </div>
+
+          <!-- Small card: healthy nutrition -->
+          <div
+            class="imgcard absolute left-0 bottom-2 w-44 h-56 rounded-3xl overflow-hidden ring-1 ring-white/20 animate-float-d">
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=75"
+              alt="Healthy nutrition bowl" loading="lazy" decoding="async"
+              class="w-full h-full object-cover"
+              onerror="this.closest('.imgcard').style.display='none'">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-leaf-900/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <p
+                class="text-gold-300 text-[10px] font-bold tracking-widest uppercase">Clean
+                Nutrition</p>
+              <p class="text-white text-sm font-semibold leading-tight">Personal
+                Diet Plans</p>
+            </div>
+          </div>
+
+          <!-- floating sparkle -->
+          <svg
+            class="absolute bottom-24 right-0 w-7 h-7 text-gold-300 animate-float"
+            aria-hidden="true"><use href="#i-star" /></svg>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <a href="#services" aria-label="Scroll down"
+        class="absolute bottom-7 left-1/2 -translate-x-1/2 animate-bounce-soft">
+        <div
+          class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"><div
+            class="w-1.5 h-3 bg-white/50 rounded-full"></div></div>
+      </a>
+    </section>
+    <script>
+  (function () {
+    var reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktop = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
+    var v = document.getElementById('heroVideo');
+    if (!v) return;
+
+    // Mobile / reduced-motion → no video download (fast + data save), base image shows
+    if (!desktop || reduce) { v.remove(); return; }
+
+    var srcs = [
+      "https://videos.pexels.com/video-files/8534999/8534999-hd_1920_1080_25fps.mp4",  // yoga outdoors (wellness)
+      "https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4"   // light fallback
+    ];
+    srcs.forEach(function (s) {
+      var el = document.createElement('source');
+      el.src = s; el.type = 'video/mp4';
+      v.appendChild(el);
+    });
+    v.addEventListener('canplay', function () { v.classList.add('ready'); }, { once: true });
+    v.load();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {}); // autoplay-block safe
+  })();
+</script>
+    <!-- ============ SERVICES ============ -->
+<section id="services" class="py-20 sm:py-28 bg-leaf-50/60 relative overflow-hidden">
+  <!-- Decorative background elements -->
+  <div class="absolute top-0 left-0 w-96 h-96 bg-leaf-100/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold-100/30 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+  
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Header Section -->
+    <div class="text-center mb-16 lg:mb-20">
+      <span class="reveal inline-block px-5 py-2 bg-gradient-to-r from-leaf-100 to-leaf-50 text-leaf-700 rounded-full text-xs font-bold tracking-widest uppercase mb-4 shadow-sm border border-leaf-200/50">
+        Our Services
+      </span>
+      <h2 class="reveal d1 font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-ink mb-5 leading-tight">
+        Holistic Care, <span class="text-leaf-600">Tailored For You</span>
+      </h2>
+      <p class="reveal d2 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Combining traditional Ayurvedic wisdom with modern nutritional science for long-term health outcomes.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+      
+      <!-- Service Card 1: Nutrition -->
+      <article class="reveal d1 service-card group relative bg-white rounded-3xl p-7 sm:p-8 shadow-md hover:shadow-2xl border border-leaf-100/60 transition-all duration-300 flex flex-col justify-between cursor-pointer">
+        <div>
+          <!-- Icon with animated background -->
+          <div class="relative mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-leaf-100 to-leaf-50 text-leaf-600 grid place-items-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-inner">
+              <svg class="w-8 h-8"><use href="#i-leaf" /></svg>
+            </div>
+            <div class="absolute inset-0 bg-leaf-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          
+          <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-leaf-700 transition-colors">
+            Nutrition & Diet Counseling
+          </h3>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+            Customized diet plans designed for managing Diabetes, PCOD, Thyroid, and daily wellness goals.
+          </p>
+          
+          <!-- Features List -->
+          <ul class="space-y-3 mb-8 text-sm text-gray-700">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Personalized meal structures
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Condition-specific management
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Weekly 1-on-1 expert tracking
+            </li>
+          </ul>
+        </div>
+        
+        <!-- CTA Link -->
+        <a href="#contact" class="group/btn inline-flex items-center gap-2 text-leaf-600 font-bold text-sm hover:text-leaf-700 transition-colors pt-4 border-t border-gray-100">
+          <span>Book Consultation</span>
+          <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"><use href="#i-arrow" /></svg>
+        </a>
+      </article>
+
+      <!-- Service Card 2: Weight Management (Featured) -->
+      <article class="reveal d2 service-card group relative bg-white rounded-3xl p-7 sm:p-8 shadow-xl hover:shadow-2xl border-2 border-gold-300 transition-all duration-300 flex flex-col justify-between cursor-pointer">
+        <!-- Popular Badge -->
+        <span class="absolute -top-3.5 right-6 px-3 py-1 bg-gold-500 text-white font-semibold text-xs rounded-full shadow-md tracking-wider uppercase">
+          Most Popular
+        </span>
+
+        <div>
+          <div class="relative mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-50 text-gold-600 grid place-items-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-inner">
+              <svg class="w-8 h-8"><use href="#i-trend" /></svg>
+            </div>
+            <div class="absolute inset-0 bg-gold-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          
+          <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-gold-700 transition-colors">
+            Weight Management
+          </h3>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+            Science-backed weight-loss and weight-gain programs built for sustainable, long-term health.
+          </p>
+          
+          <ul class="space-y-3 mb-8 text-sm text-gray-700">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-gold-100 text-gold-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              No crash diets or deprivation
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-gold-100 text-gold-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Metabolic health restoration
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-gold-100 text-gold-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Habit & mindset coaching
+            </li>
+          </ul>
+        </div>
+        
+        <a href="#contact" class="group/btn inline-flex items-center gap-2 text-gold-600 font-bold text-sm hover:text-gold-700 transition-colors pt-4 border-t border-gray-100">
+          <span>Start Your Journey</span>
+          <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"><use href="#i-arrow" /></svg>
+        </a>
+      </article>
+
+      <!-- Service Card 3: Health Camps -->
+      <article class="reveal d3 service-card group relative bg-white rounded-3xl p-7 sm:p-8 shadow-md hover:shadow-2xl border border-leaf-100/60 transition-all duration-300 flex flex-col justify-between cursor-pointer sm:col-span-2 lg:col-span-1">
+        <div>
+          <div class="relative mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-leaf-100 to-leaf-50 text-leaf-600 grid place-items-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-inner">
+              <svg class="w-8 h-8"><use href="#i-tent" /></svg>
+            </div>
+            <div class="absolute inset-0 bg-leaf-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+          </div>
+          
+          <h3 class="text-xl font-bold text-ink mb-3 group-hover:text-leaf-700 transition-colors">
+            Health Cleansing Retreats
+          </h3>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+            Immersive body detox, juice fasting, and guided mindfulness sessions for deep rejuvenation.
+          </p>
+          
+          <ul class="space-y-3 mb-8 text-sm text-gray-700">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Supervised detox protocols
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Guided yoga & breathwork
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-leaf-100 text-leaf-600 grid place-items-center shrink-0 mt-0.5">
+                <svg class="w-3 h-3"><use href="#i-check" /></svg>
+              </span>
+              Ayurvedic herbal therapies
+            </li>
+          </ul>
+        </div>
+        
+        <a href="#contact" class="group/btn inline-flex items-center gap-2 text-leaf-600 font-bold text-sm hover:text-leaf-700 transition-colors pt-4 border-t border-gray-100">
+          <span>View Upcoming Dates</span>
+          <svg class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"><use href="#i-arrow" /></svg>
+        </a>
+      </article>
+
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="reveal d3 mt-16 text-center">
+      <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-leaf-600 to-leaf-500 hover:from-leaf-700 hover:to-leaf-600 text-white font-bold rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0">
+        <span>Book a Free 15-Min Consultation</span>
+        <svg class="w-5 h-5"><use href="#i-arrow" /></svg>
+      </a>
+      <p class="text-xs text-gray-500 mt-3">No commitment required. Speak directly with our lead nutritionist.</p>
+    </div>
+
+  </div>
+</section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-20 sm:py-24 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="reveal-l relative order-1">
+          <div
+            class="w-full h-80 sm:h-96 bg-gradient-to-br from-leaf-100 to-gold-100 rounded-3xl grid place-items-center">
+            <svg class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-lg animate-float"
+              aria-label="Ayusar Wellness logo"><use
+                href="#ayusar-logo" /></svg>
+          </div>
+          <div
+            class="absolute -bottom-5 -right-3 sm:-right-5 w-28 h-28 bg-leaf-600 rounded-3xl grid place-items-center text-white shadow-xl animate-wiggle">
+            <div class="text-center"><div
+                class="font-display text-2xl font-bold">5+</div><div
+                class="text-[11px] leading-tight">Years
+                of<br>Healing</div></div>
+          </div>
+        </div>
+
+        <div class="order-2">
+          <span
+            class="reveal inline-block px-4 py-1.5 bg-leaf-100 text-leaf-700 rounded-full text-xs font-bold tracking-widest uppercase mb-4">About
+            Us</span>
+          <h2
+            class="reveal d1 font-display text-3xl sm:text-4xl font-bold text-ink mb-5">The
+            Experts Behind <span class="text-leaf-600">Ayusar
+              Wellness</span></h2>
+          <p class="reveal d2 text-gray-600 leading-relaxed mb-4">Ayusar
+            Wellness is a leading wellness organization helping people achieve
+            better health through Ayurveda, Naturopathy and holistic nutrition.
+            We believe a healthy body naturally maintains balance when given the
+            right support.</p>
+          <p class="reveal d3 text-gray-600 leading-relaxed mb-7">Our flagship
+            Health Detox Programs cleanse the body naturally through
+            scientifically planned, non-invasive therapies, healthy nutrition
+            and mindful lifestyle practices.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="reveal d1 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Holistic Ayurveda &amp;
+                Naturopathy</span></div>
+            <div class="reveal d2 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Natural detoxification
+                programs</span></div>
+            <div class="reveal d3 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Personalized wellness
+                guidance</span></div>
+            <div class="reveal d4 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Quality nutritional
+                supplements</span></div>
+            <div class="reveal d5 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Preventive health
+                education</span></div>
+            <div class="reveal d6 flex items-start gap-2"><svg
+                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
+                  href="#i-check" /></svg><span
+                class="text-sm text-gray-700">Long-term well-being
+                focus</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-20 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="text-center mb-14">
+          <span
+            class="reveal inline-block px-4 py-1.5 bg-leaf-100 text-leaf-700 rounded-full text-xs font-bold tracking-widest uppercase mb-4">Get
+            In Touch</span>
+          <h2
+            class="reveal d1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mb-4">Book
+            Your Free Consultation</h2>
+          <p
+            class="reveal d2 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">Take
+            the first step towards a healthier you.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12">
+          <div class="reveal-l space-y-7">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-leaf-100 rounded-xl grid place-items-center text-leaf-600 shrink-0"><svg
+                  class="w-5 h-5"><use href="#i-phone" /></svg></div>
+              <div><h4 class="font-semibold text-ink">Phone / WhatsApp</h4><a
+                  href="tel:+919536292362"
+                  class="text-leaf-600 hover:underline">+91 95362
+                  92362</a></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-leaf-100 rounded-xl grid place-items-center text-leaf-600 shrink-0"><svg
+                  class="w-5 h-5"><use href="#i-mail" /></svg></div>
+              <div><h4 class="font-semibold text-ink">Email</h4><a
+                  href="mailto:ayusarwellness@gmail.com"
+                  class="text-leaf-600 hover:underline break-all">ayusarwellness@gmail.com</a></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-leaf-100 rounded-xl grid place-items-center text-leaf-600 shrink-0"><svg
+                  class="w-5 h-5"><use href="#i-pin" /></svg></div>
+              <div><h4 class="font-semibold text-ink">Address</h4><p
+                  class="text-gray-600 text-sm">Verma Niwas, First Floor, Near
+                  Mahindra Finance, PO Theog, Distt Shimla, Himachal Pradesh –
+                  171201</p></div>
+            </div>
+            <a
+              href="https://wa.me/919536292362?text=Hi!%20I%20want%20to%20book%20a%20free%20consultation."
+              target="_blank" rel="noopener"
+              class="inline-flex items-center gap-3 px-6 py-4 bg-[#25D366] text-white rounded-2xl font-bold shadow-lg hover:scale-105 active:scale-95 transition-all">
+              <svg class="w-6 h-6"><use href="#i-wa" /></svg> Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="reveal-r">
+            <form id="contactForm"
+              class="bg-leaf-50/70 rounded-3xl p-6 sm:p-8 space-y-4">
+              <div><label
+                  class="block text-sm font-medium text-gray-700 mb-1">Full
+                  Name</label>
+                <input type="text" required
+                  class="w-full px-4 py-3 rounded-xl border border-leaf-200 bg-white focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none transition"
+                  placeholder="Enter your name"></div>
+              <div><label
+                  class="block text-sm font-medium text-gray-700 mb-1">Phone
+                  Number</label>
+                <input type="tel" required
+                  class="w-full px-4 py-3 rounded-xl border border-leaf-200 bg-white focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none transition"
+                  placeholder="+91 XXXXX XXXXX"></div>
+              <div><label
+                  class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email"
+                  class="w-full px-4 py-3 rounded-xl border border-leaf-200 bg-white focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none transition"
+                  placeholder="you@email.com"></div>
+              <div><label
+                  class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                <textarea rows="4"
+                  class="w-full px-4 py-3 rounded-xl border border-leaf-200 bg-white focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none resize-none transition"
+                  placeholder="Tell us about your health goals..."></textarea></div>
+              <button type="submit"
+                class="w-full py-4 bg-leaf-600 text-white rounded-xl font-bold text-lg shadow-lg hover:bg-leaf-700 hover:scale-[1.02] active:scale-[0.98] transition">Book
+                Free Consultation 🌿</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-ink text-white relative overflow-hidden">
+  <!-- Decorative gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+  
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 relative z-10">
+    <!-- Main Footer Content -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      
+      <!-- Brand Section -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-5">
+          <svg class="h-17 w-50 text-gold-400" aria-hidden="true">
+            <use href="#ayusar-logo" />
+          </svg>
+          <span class="font-display text-2xl font-bold tracking-tight">
+            
+          </span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+          Empowering individuals to take charge of their health naturally through 
+          Ayurveda, Naturopathy and holistic nutrition.
+        </p>
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+            <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+            <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+            <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-semibold text-lg mb-5 text-white">Quick Links</h4>
+        <ul class="space-y-8">
+          <li>
+            <a href="#services" class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="#camps" class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              Cleansing Camps
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h4 class="font-semibold text-lg mb-5 text-white">Get in Touch</h4>
+        <ul class="space-y-8">
+          <li class="flex items-start gap-3">
+          
+            <a href="tel:+919536292362" class="text-gray-300 hover:text-gold-400 transition-colors">
+              +91 95362 92362
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+           
+            <a href="mailto:ayusarwellness@gmail.com" class="text-gray-300 hover:text-gold-400 transition-colors">
+              ayusarwellness@gmail.com
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+          
+            <span class="text-gray-300">Theog, Shimla, HP – 171201</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter / CTA -->
+      <div>
+        <h4 class="font-semibold text-lg mb-5 text-white">Stay Updated</h4>
+        <p class="text-gray-300 text-sm mb-4">Subscribe for wellness tips & offers</p>
+        <form class="space-y-8">
+          <input 
+            type="email" 
+            placeholder="Your email address" 
+            class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition-all"
+          />
+          <button 
+            type="submit" 
+            class="w-full px-6 py-3 bg-gold-400 hover:bg-gold-500 text-ink font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/10 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+        <p>© 2026 Ayusar Wellness. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-gold-400 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-gold-400 transition-colors">Terms of Service</a>
+          <a href="https://www.harmoneywellness.in" target="_blank" class="hover:text-gold-400 transition-colors">
+            www.harmoneywellness.in
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- ============ FLOATING WHATSAPP ============ -->
+    <a
+      href="https://wa.me/919536292362?text=Hi!%20I%20want%20to%20know%20more%20about%20your%20wellness%20programs."
+      target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+      class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-[#25D366] rounded-full grid place-items-center shadow-xl hover:scale-110 active:scale-95 transition-transform animate-bounce-soft">
+      <svg class="w-7 h-7 text-white"><use href="#i-wa" /></svg>
+    </a>
+
+    <!-- ============ SCRIPT ============ -->
+    <script>
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    // Scroll reveal (cheap IntersectionObserver) + safety fallback
+    var els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function(e){ e.classList.add('on'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function(e){ io.observe(e); });
+      setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); }, 2500); // fail-safe
+    }
+
+    // Navbar style on scroll
+    var nav = document.getElementById('navbar');
+    var navLinks = document.querySelectorAll('.nav-link');
+    var navText = document.querySelector('.nav-text');
+    function onScrollNav(){
+      var s = window.scrollY > 40;
+      nav.classList.toggle('bg-white/95', s);
+      nav.classList.toggle('backdrop-blur-md', s);
+      nav.classList.toggle('shadow-lg', s);
+      navLinks.forEach(function(l){
+        l.classList.toggle('text-white/90', !s);
+        l.classList.toggle('hover:text-gold-300', !s);
+        l.classList.toggle('text-gray-700', s);
+        l.classList.toggle('hover:text-leaf-600', s);
+      });
+      if (navText){ navText.classList.toggle('text-white', !s); navText.classList.toggle('text-ink', s); }
+    }
+    onScrollNav();
+    window.addEventListener('scroll', onScrollNav, { passive: true });
+
+    // Parallax ONLY on desktop + motion allowed (keeps mobile smooth)
+    if (finePointer && !reduce){
+      var hero = document.getElementById('home');
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if (!ticking){
+          window.requestAnimationFrame(function(){
+            var y = window.scrollY;
+            if (y < window.innerHeight){ hero.style.backgroundPosition = 'center ' + (y * 0.15) + 'px'; }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // Mobile menu
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? '✕' : '☰';
+    });
+    document.querySelectorAll('.m-link').forEach(function(l){
+      l.addEventListener('click', function(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰'; });
+    });
+
+    // Smooth anchor scroll (respects reduced motion via CSS)
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href');
+        if (id.length > 1){ var t = document.querySelector(id); if (t){ e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } }
+      });
+    });
+
+    // Form
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you! We will contact you soon. 🙏');
+      e.target.reset();
+    });
+  })();
+</script>
+  </body>
+</html>
