@@ -47,9 +47,14 @@
         }
       }
     }
+
   </script>
 
     <style>
+      *,
+      *::after,*::before{
+        font-family: Arial !important;
+      }
     html{scroll-padding-top:84px}
     body{-webkit-tap-highlight-color:transparent}
     ::-webkit-scrollbar{width:9px}
@@ -193,7 +198,7 @@
         <div class="hidden md:flex items-center gap-7 lg:gap-8">
           <a href="#home"
             class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Home</a>
-             <a href="#about"
+             <a href="about.html"
             class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">About</a>
           <a href="#services"
             class="nav-link text-sm font-medium text-white/90 hover:text-gold-300 transition-colors">Services</a>
@@ -227,182 +232,383 @@
     </nav>
 
     <!-- ============ HERO ============ -->
-    <section id="home"
-      class="relative min-h-screen flex items-center overflow-hidden bg-leaf-900">
+ <section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-leaf-900">
 
-      <!-- Base image (always visible = instant paint + mobile background) -->
-      <div class="absolute inset-0 kenburns bg-cover bg-center"
-        style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=75')"></div>
+  <!-- Base image (always visible = instant paint + mobile background) -->
+  <div class="absolute inset-0 kenburns bg-cover bg-center will-change-transform"
+    style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=75')">
+  </div>
 
-      <!-- Background video (loads ONLY on desktop via JS) -->
-      <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover"
-        muted loop autoplay playsinline preload="metadata"
-        aria-hidden="true"></video>
+  <!-- Background video (loads ONLY on desktop via JS) -->
+  <video id="heroVideo" 
+         class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+         muted loop autoplay playsinline preload="auto"
+         poster="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=75"
+         aria-hidden="true">
+  </video>
 
-      <!-- Elegant overlays for brand + readability -->
-      <div
-        class="absolute inset-0 bg-gradient-to-r from-leaf-900/95 via-leaf-900/80 to-leaf-800/55"></div>
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-leaf-900 via-transparent to-leaf-900/70"></div>
-      <div class="absolute inset-0"
-        style="background:radial-gradient(120% 85% at 72% 28%, transparent 38%, rgba(20,48,20,.6) 100%)"></div>
+  <!-- Elegant overlays for brand + readability -->
+  <div class="absolute inset-0 bg-gradient-to-r from-leaf-900/95 via-leaf-900/80 to-leaf-800/55 animate-gradient-shift"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-leaf-900 via-transparent to-leaf-900/70"></div>
+  <div class="absolute inset-0"
+    style="background:radial-gradient(120% 85% at 72% 28%, transparent 38%, rgba(20,48,20,.6) 100%)"></div>
 
-      <!-- Floating decorative sparkles -->
-      <svg
-        class="absolute top-28 left-1/2 w-6 h-6 text-gold-300/70 animate-float-d hidden sm:block"
-        aria-hidden="true"><use href="#i-star" /></svg>
-      <svg
-        class="absolute bottom-40 left-16 w-5 h-5 text-gold-200/60 animate-float-slow hidden sm:block"
-        aria-hidden="true"><use href="#i-star" /></svg>
+  <!-- Floating decorative sparkles -->
+  <svg class="absolute top-28 left-1/2 w-6 h-6 text-gold-300/70 sparkle-1 hidden sm:block"
+    aria-hidden="true"><use href="#i-star" /></svg>
+  <svg class="absolute bottom-40 left-16 w-5 h-5 text-gold-200/60 sparkle-2 hidden sm:block"
+    aria-hidden="true"><use href="#i-star" /></svg>
 
-      <!-- CONTENT -->
-      <div
-        class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 w-full py-28 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
+  <!-- CONTENT -->
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 w-full py-28 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
 
-        <!-- LEFT: copy (7 cols) -->
-        <div class="lg:col-span-7 max-w-2xl">
+    <!-- LEFT: copy (7 cols) -->
+    <div class="lg:col-span-7 max-w-2xl">
 
-          <div class="hero-anim ha2 flex items-center gap-3 mb-4">
-            <span class="h-px w-10 bg-gold-400/70"></span>
-            <span
-              class="text-gold-300 text-xs font-bold tracking-[0.25em] uppercase">Wellness,
-              Redefined</span>
-          </div>
-
-          <h1
-            class="hero-anim ha2 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] mb-6">
-            Transform Your Health<br>
-            <span class="gradient-gold italic">Naturally.</span>
-          </h1>
-
-          <p
-            class="hero-anim ha3 text-base sm:text-lg text-leaf-100/90 mb-9 leading-relaxed max-w-xl">
-            Personalized diet plans &amp; rejuvenating detox camps — guiding you
-            toward a healthier, happier and more energetic life through the
-            body's own healing wisdom.
-          </p>
-
-          <div class="hero-anim ha4 flex flex-wrap gap-3 sm:gap-4">
-            <a href="#contact"
-              class="group inline-flex items-center gap-2 px-7 py-3.5 bg-gold-400 text-ink rounded-full font-bold text-base shadow-xl hover:bg-gold-300 hover:scale-105 active:scale-95 transition-all">
-              Book Free Consultation
-              <svg
-                class="w-4 h-4 transition-transform group-hover:translate-x-1"><use
-                  href="#i-arrow" /></svg>
-            </a>
-            <a href="#services"
-              class="inline-flex items-center gap-2 px-7 py-3.5 glass text-white rounded-full font-semibold text-base hover:bg-white/15 hover:scale-105 active:scale-95 transition-all">
-              Explore Programs
-            </a>
-          </div>
-
-          <!-- Stats with elegant dividers -->
-          <div class="hero-anim ha5 flex gap-6 sm:gap-8 mt-12">
-            <div><div
-                class="font-display text-2xl sm:text-3xl font-bold text-white">500+</div><div
-                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Happy
-                Clients</div></div>
-            <div class="w-px bg-white/15"></div>
-            <div><div
-                class="font-display text-2xl sm:text-3xl font-bold text-white">50+</div><div
-                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Detox
-                Camps</div></div>
-            <div class="w-px bg-white/15"></div>
-            <div><div
-                class="font-display text-2xl sm:text-3xl font-bold text-white">5+</div><div
-                class="text-leaf-200/70 text-xs sm:text-sm mt-1">Years
-                Experience</div></div>
-          </div>
-        </div>
-
-        <!-- RIGHT: floating elegant image collage (5 cols, desktop) -->
-        <div
-          class="hero-anim ha4 hidden lg:block lg:col-span-5 relative h-[30rem]">
-
-          <!-- soft glow + dashed ring behind -->
-          <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-gold-400/15 blur-3xl animate-pulse-glow"></div>
-          <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[24rem] h-[24rem] rounded-full border border-gold-300/20 border-dashed animate-spin-slow"></div>
-
-          <!-- Large card: meditation -->
-          <div
-            class="imgcard absolute right-1 top-4 w-72 h-96 rounded-[2rem] overflow-hidden ring-1 ring-white/20 animate-float">
-            <img
-              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=75"
-              alt="Meditation in nature" loading="eager" decoding="async"
-              class="w-full h-full object-cover"
-              onerror="this.closest('.imgcard').style.display='none'">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-leaf-900/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4">
-              <p
-                class="text-gold-300 text-xs font-bold tracking-widest uppercase">Detox
-                &amp; Rejuvenate</p>
-              <p class="text-white font-display text-lg font-semibold">Mindful
-                Healing Camps</p>
-            </div>
-          </div>
-
-          <!-- Small card: healthy nutrition -->
-          <div
-            class="imgcard absolute left-0 bottom-2 w-44 h-56 rounded-3xl overflow-hidden ring-1 ring-white/20 animate-float-d">
-            <img
-              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=75"
-              alt="Healthy nutrition bowl" loading="lazy" decoding="async"
-              class="w-full h-full object-cover"
-              onerror="this.closest('.imgcard').style.display='none'">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-leaf-900/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-3 left-3 right-3">
-              <p
-                class="text-gold-300 text-[10px] font-bold tracking-widest uppercase">Clean
-                Nutrition</p>
-              <p class="text-white text-sm font-semibold leading-tight">Personal
-                Diet Plans</p>
-            </div>
-          </div>
-
-          <!-- floating sparkle -->
-          <svg
-            class="absolute bottom-24 right-0 w-7 h-7 text-gold-300 animate-float"
-            aria-hidden="true"><use href="#i-star" /></svg>
-        </div>
+      <div class="hero-badge flex items-center gap-3 mb-4 opacity-0 translate-y-4">
+        <span class="h-px w-10 bg-gold-400/70"></span>
+        <span class="text-gold-300 text-xs font-bold tracking-[0.25em] uppercase">Wellness, Redefined</span>
       </div>
 
-      <!-- Scroll indicator -->
-      <a href="#services" aria-label="Scroll down"
-        class="absolute bottom-7 left-1/2 -translate-x-1/2 animate-bounce-soft">
-        <div
-          class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"><div
-            class="w-1.5 h-3 bg-white/50 rounded-full"></div></div>
-      </a>
-    </section>
-    <script>
+      <h1 class="hero-title font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] mb-6 opacity-0 translate-y-4">
+        Transform Your Health<br>
+        <span class="gradient-gold italic">Naturally.</span>
+      </h1>
+
+      <p class="hero-text text-base sm:text-lg text-leaf-100/90 mb-9 leading-relaxed max-w-xl opacity-0 translate-y-4">
+        Personalized diet plans &amp; rejuvenating detox camps — guiding you
+        toward a healthier, happier and more energetic life through the
+        body's own healing wisdom.
+      </p>
+
+      <div class="hero-buttons flex flex-wrap gap-3 sm:gap-4 opacity-0 translate-y-4">
+        <a href="#contact"
+          class="group inline-flex items-center gap-2 px-7 py-3.5 bg-gold-400 text-ink rounded-full font-bold text-base shadow-xl hover:bg-gold-300 hover:scale-105 active:scale-95 transition-all">
+          Book Free Consultation
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1"><use href="#i-arrow" /></svg>
+        </a>
+        <a href="#services"
+          class="inline-flex items-center gap-2 px-7 py-3.5 glass text-white rounded-full font-semibold text-base hover:bg-white/15 hover:scale-105 active:scale-95 transition-all">
+          Explore Programs
+        </a>
+      </div>
+
+      <!-- Stats with elegant dividers -->
+      <div class="hero-stats flex gap-6 sm:gap-8 mt-12 opacity-0 translate-y-4">
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">500+</div>
+          <div class="text-leaf-200/70 text-xs sm:text-sm mt-1">Happy Clients</div>
+        </div>
+        <div class="w-px bg-white/15"></div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">50+</div>
+          <div class="text-leaf-200/70 text-xs sm:text-sm mt-1">Detox Camps</div>
+        </div>
+        <div class="w-px bg-white/15"></div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white">5+</div>
+          <div class="text-leaf-200/70 text-xs sm:text-sm mt-1">Years Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: NEW SQUARE MEDITATION IMAGE (5 cols, desktop) -->
+  <div class="hero-images hidden lg:block lg:col-span-5 relative h-[36rem] opacity-0 translate-x-8">
+
+      <!-- soft glow behind (Bada kiya hai) -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[32rem] h-[32rem] rounded-full bg-gold-400/15 blur-3xl animate-pulse-glow"></div>
+      
+      <!-- Dashed ring behind (Bada kiya hai) -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full border border-gold-300/20 border-dashed animate-spin-slow"></div>
+
+      <!-- MAIN BIG SQUARE IMAGE CONTAINER -->
+      <div class="imgcard-square absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] rounded-[2.5rem] overflow-hidden ring-1 ring-white/20 shadow-2xl animate-float z-10">
+        
+        <!-- Meditation Image -->
+        <img src="https://plus.unsplash.com/premium_photo-1664298638004-b84963edd206?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+             alt="Woman meditating in nature" loading="eager" decoding="async"
+             class="w-full h-full object-cover">
+             
+        <!-- Overlay gradient for text readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-leaf-900/60 via-transparent to-transparent"></div>
+        
+      </div>
+
+      <!-- floating sparkle -->
+      <svg class="absolute bottom-0 right-10 w-8 h-8 text-gold-300 sparkle-3"
+        aria-hidden="true"><use href="#i-star" /></svg>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <a href="#services" aria-label="Scroll down"
+    class="scroll-indicator absolute bottom-7 left-1/2 -translate-x-1/2 opacity-0 animate-bounce-soft">
+    <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+      <div class="w-1.5 h-3 bg-white/50 rounded-full"></div>
+    </div>
+  </a>
+</section>
+
+<!-- Required CSS (add to your stylesheet or inside <style> tag) -->
+<style>
+  /* Ken Burns Effect */
+  .kenburns {
+    animation: kenburns 20s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes kenburns {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(-2%, -2%); }
+  }
+
+  /* Gradient Shift Animation */
+  .animate-gradient-shift {
+    animation: gradientShift 15s ease infinite;
+    background-size: 200% 200%;
+  }
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Pulse Glow */
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.05); }
+  }
+
+  /* Spin Slow */
+  .animate-spin-slow {
+    animation: spinSlow 30s linear infinite;
+  }
+  @keyframes spinSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Float Animations for Sparkles */
+  .sparkle-1 { animation: float1 6s ease-in-out infinite; }
+  .sparkle-2 { animation: float2 8s ease-in-out infinite; }
+  .sparkle-3 { animation: float1 7s ease-in-out infinite 1s; }
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-180deg); }
+  }
+
+  /* Square Image Card Float */
+  .imgcard-square {
+    animation: cardFloat 6s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes cardFloat {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-15px); }
+  }
+
+  /* Glass Badge Style */
+  .glass-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  /* Smooth Scroll Behavior */
+  html { scroll-behavior: smooth; }
+
+  /* Glass Effect for Buttons */
+  .glass {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Gradient Gold Text */
+  .gradient-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Bounce Soft for Scroll Indicator */
+  .animate-bounce-soft {
+    animation: bounceSoft 2s ease-in-out infinite;
+  }
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+</style>
+
+<!-- GSAP + ScrollTrigger CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // Register ScrollTrigger
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero Entrance Animations
+  const tl = gsap.timeline({ delay: 0.3 });
+
+  tl.to(".hero-badge", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" })
+    .to(".hero-title", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.6")
+    .to(".hero-text", { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.6")
+    .to(".hero-buttons", { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.7)" }, "-=0.4")
+    .to(".hero-stats", { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, "-=0.3")
+    .to(".hero-images", { opacity: 1, x: 0, duration: 1, ease: "power3.out" }, "-=0.8")
+    .to(".scroll-indicator", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, "-=0.5");
+
+  // Parallax effect on square image card
+  gsap.to(".imgcard-square", {
+    yPercent: -15,
+    ease: "none",
+    scrollTrigger: {
+      trigger: "#home",
+      start: "top top",
+      end: "bottom top",
+      scrub: true
+    }
+  });
+
+  // Sparkles parallax
+  gsap.to(".sparkle-1", {
+    y: -50, rotation: 180, ease: "none",
+    scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true }
+  });
+  gsap.to(".sparkle-2", {
+    y: -40, rotation: -180, ease: "none",
+    scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true }
+  });
+
+  // Video Loading Optimization
   (function () {
-    var reduce  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var desktop = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
     var v = document.getElementById('heroVideo');
     if (!v) return;
 
-    // Mobile / reduced-motion → no video download (fast + data save), base image shows
+    // Mobile / reduced-motion → no video download
     if (!desktop || reduce) { v.remove(); return; }
 
     var srcs = [
-      "https://videos.pexels.com/video-files/8534999/8534999-hd_1920_1080_25fps.mp4",  // yoga outdoors (wellness)
-      "https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4"   // light fallback
+      "https://videos.pexels.com/video-files/8534999/8534999-hd_1920_1080_25fps.mp4",
+      "https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4"
     ];
+    
     srcs.forEach(function (s) {
       var el = document.createElement('source');
       el.src = s; el.type = 'video/mp4';
       v.appendChild(el);
     });
-    v.addEventListener('canplay', function () { v.classList.add('ready'); }, { once: true });
+    
+    v.addEventListener('canplay', function () { 
+      v.classList.remove('opacity-0');
+      v.classList.add('opacity-100');
+    }, { once: true });
+    
     v.load();
     var p = v.play();
-    if (p && p.catch) p.catch(function () {}); // autoplay-block safe
+    if (p && p.catch) p.catch(function () {});
   })();
 </script>
+
+
+ <!-- ============ ABOUT SECTION (Updated Design) ============ -->
+<section id="about" class="py-20 sm:py-24 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    
+    <!-- LEFT COLUMN: IMAGE & FLOATING CARD -->
+    <div class="reveal-l relative order-1">
+      <!-- Main Image Container -->
+      <div class="w-full h-[500px] rounded-[2rem] overflow-hidden shadow-2xl relative group">
+        <!-- Updated Image: Ayurveda Therapy/Shirodhara -->
+        <img 
+          src="about-ayurveda.jpg" 
+          alt="Ayusar Wellness Therapy" 
+          class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+        />
+        
+        <!-- Green Overlay on Hover (Replaces Red) -->
+        <div class="absolute inset-0 bg-emerald-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      </div>
+
+   
+    </div>
+
+    <!-- RIGHT COLUMN: CONTENT -->
+    <div class="order-2">
+      <!-- Badge -->
+      <span class="reveal inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold tracking-widest uppercase mb-4">
+        About Us
+      </span>
+      
+      <!-- Heading -->
+      <h2 class="reveal d1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+        The Experts Behind <br/>
+        <span class="text-emerald-600">Ayusar Wellness</span>
+      </h2>
+      
+      <!-- Paragraphs -->
+      <p class="reveal d2 text-gray-600 leading-relaxed mb-4 text-lg">
+        Ayusar Wellness is a leading wellness organization helping people achieve better health through Ayurveda, Naturopathy and holistic nutrition. We believe a healthy body naturally maintains balance when given the right support.
+      </p>
+      <p class="reveal d3 text-gray-600 leading-relaxed mb-8">
+        Our flagship Health Detox Programs cleanse the body naturally through scientifically planned, non-invasive therapies, healthy nutrition and mindful lifestyle practices.
+      </p>
+
+      <!-- Checklist Grid -->
+      <div class="grid sm:grid-cols-2 gap-4 mb-10">
+        <div class="reveal d1 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Holistic Ayurveda &amp; Naturopathy</span>
+        </div>
+        <div class="reveal d2 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Natural detoxification programs</span>
+        </div>
+        <div class="reveal d3 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Personalized wellness guidance</span>
+        </div>
+        <div class="reveal d4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Quality nutritional supplements</span>
+        </div>
+        <div class="reveal d5 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Preventive health education</span>
+        </div>
+        <div class="reveal d6 flex items-start gap-3">
+          <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          <span class="text-sm font-medium text-gray-700">Long-term well-being focus</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons (Styled like reference image) -->
+      <div class="flex flex-wrap gap-4 reveal d4">
+        <button class="px-8 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-full transition-colors shadow-lg shadow-emerald-200">
+          Our Philosophy
+        </button>
+        <button class="px-8 py-3.5 border-2 border-emerald-700 text-emerald-700 hover:bg-emerald-50 font-semibold rounded-full transition-colors">
+          Meet the Doctors
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+
+
+
     <!-- ============ SERVICES ============ -->
 <section id="services" class="py-20 sm:py-28 bg-leaf-50/60 relative overflow-hidden">
   <!-- Decorative background elements -->
@@ -584,83 +790,272 @@
   </div>
 </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="py-20 sm:py-24 bg-white">
-      <div
-        class="max-w-7xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="reveal-l relative order-1">
-          <div
-            class="w-full h-80 sm:h-96 bg-gradient-to-br from-leaf-100 to-gold-100 rounded-3xl grid place-items-center">
-            <svg class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-lg animate-float"
-              aria-label="Ayusar Wellness logo"><use
-                href="#ayusar-logo" /></svg>
-          </div>
-          <div
-            class="absolute -bottom-5 -right-3 sm:-right-5 w-28 h-28 bg-leaf-600 rounded-3xl grid place-items-center text-white shadow-xl animate-wiggle">
-            <div class="text-center"><div
-                class="font-display text-2xl font-bold">5+</div><div
-                class="text-[11px] leading-tight">Years
-                of<br>Healing</div></div>
-          </div>
+ 
+ 
+    <!-- SECTION START -->
+       <section class="max-w-7xl mx-auto relative">
+        
+        <!-- Optional: Soft Glow behind the text area for depth -->
+        <div class="absolute top-1/2 right-0 -translate-y-1/2 w-2/3 h-2/3 bg-emerald-100/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            <!-- LEFT COLUMN: IMAGE -->
+            <div class="relative group order-2 lg:order-1">
+                <div class="rounded-[2rem] overflow-hidden shadow-xl aspect-[4/5] lg:aspect-square border-4 border-white">
+                    <img 
+                        src="https://images.unsplash.com/photo-1545389336-cf090694435e?q=80&w=1000&auto=format&fit=crop" 
+                        alt="Yoga at Sunrise" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: CONTENT -->
+            <div class="flex flex-col justify-center order-1 lg:order-2">
+                
+                <!-- Badge -->
+                <div class="mb-6">
+                    <span class="inline-block px-4 py-1.5 bg-[#E8EFE6] text-[#4A6B5D] rounded-full text-xs font-bold tracking-widest uppercase border border-[#D1DCCF] shadow-sm">
+                        Yoga & Meditation
+                    </span>
+                </div>
+
+                <!-- Heading -->
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-gray-900 leading-[1.15] mb-10">
+                    Practices that bring body and mind into harmony.
+                </h2>
+
+                <!-- CARDS GRID -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-[#F0F7F4] rounded-full flex items-center justify-center mb-5 text-emerald-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Daily Yoga Classes</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Hatha & gentle flow sessions every morning at sunrise.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-[#F0F7F4] rounded-full flex items-center justify-center mb-5 text-emerald-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="M12 7v3"/><path d="M12 14v3"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Meditation Sessions</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Guided mindfulness and mantra meditation practice.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-[#F0F7F4] rounded-full flex items-center justify-center mb-5 text-emerald-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Breathing Techniques</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Pranayama to balance energy and calm the nervous system.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white p-7 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                        <div class="w-12 h-12 bg-[#F0F7F4] rounded-full flex items-center justify-center mb-5 text-emerald-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Mindfulness Workshops</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Weekend workshops for deeper presence and self-awareness.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION END -->
+    
+
+
+
+
+       <!-- GALLERY SECTION START -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+            <span class="text-emerald-600 font-bold tracking-wider uppercase text-sm">Our Moments</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-4">Glimpses of Wellness</h2>
+            <div class="w-24 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Explore the transformative journey of our retreats, therapies, and community gatherings.</p>
         </div>
 
-        <div class="order-2">
-          <span
-            class="reveal inline-block px-4 py-1.5 bg-leaf-100 text-leaf-700 rounded-full text-xs font-bold tracking-widest uppercase mb-4">About
-            Us</span>
-          <h2
-            class="reveal d1 font-display text-3xl sm:text-4xl font-bold text-ink mb-5">The
-            Experts Behind <span class="text-leaf-600">Ayusar
-              Wellness</span></h2>
-          <p class="reveal d2 text-gray-600 leading-relaxed mb-4">Ayusar
-            Wellness is a leading wellness organization helping people achieve
-            better health through Ayurveda, Naturopathy and holistic nutrition.
-            We believe a healthy body naturally maintains balance when given the
-            right support.</p>
-          <p class="reveal d3 text-gray-600 leading-relaxed mb-7">Our flagship
-            Health Detox Programs cleanse the body naturally through
-            scientifically planned, non-invasive therapies, healthy nutrition
-            and mindful lifestyle practices.</p>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div class="reveal d1 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Holistic Ayurveda &amp;
-                Naturopathy</span></div>
-            <div class="reveal d2 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Natural detoxification
-                programs</span></div>
-            <div class="reveal d3 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Personalized wellness
-                guidance</span></div>
-            <div class="reveal d4 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Quality nutritional
-                supplements</span></div>
-            <div class="reveal d5 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Preventive health
-                education</span></div>
-            <div class="reveal d6 flex items-start gap-2"><svg
-                class="w-4 h-4 text-leaf-500 mt-0.5 shrink-0"><use
-                  href="#i-check" /></svg><span
-                class="text-sm text-gray-700">Long-term well-being
-                focus</span></div>
-          </div>
+        <!-- Masonry Grid Container -->
+        <!-- We use 'columns-1 md:columns-2 lg:columns-3' to create the masonry effect -->
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+
+            <!-- IMAGE 1: Group Photo (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop" alt="Group Session" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 2: Beach/Mud Therapy (Portrait) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=800&auto=format&fit=crop" alt="Mud Therapy" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 3: Dining/Satsang (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop" alt="Healthy Dining" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 4: Foot Wash/Ritual (Portrait) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=800&auto=format&fit=crop" alt="Welcome Ritual" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 5: Yoga/Meditation (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1599447421405-0bf170d53fde?q=80&w=1000&auto=format&fit=crop" alt="Meditation" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+             <!-- IMAGE 6: Nature/Location (Portrait) -->
+             <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" alt="Serene Location" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 7: Therapy Session (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1000&auto=format&fit=crop" alt="Ayurvedic Massage" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 8: Workshop/Seminar (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop" alt="Wellness Workshop" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 9: Detail Shot (Portrait) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=800&auto=format&fit=crop" alt="Herbal Oils" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 10: Group Activity (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop" alt="Team Building" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 11: Food/Nutrition (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1000&auto=format&fit=crop" alt="Sattvic Food" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 12: Relaxation (Portrait) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop" alt="Relaxation" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
+            <!-- IMAGE 13: Closing Ceremony (Landscape) -->
+            <div class="break-inside-avoid relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1000&auto=format&fit=crop" alt="Happy Participants" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                </div>
+            </div>
+
         </div>
-      </div>
     </section>
 
+    <!-- LIGHTBOX MODAL (Hidden by default) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300">
+        <!-- Close Button -->
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-emerald-400 transition-colors">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        
+        <!-- Image Container -->
+        <div class="relative max-w-5xl max-h-[90vh] w-full flex justify-center">
+            <img id="lightbox-img" src="" alt="Full Screen" class="max-h-[90vh] max-w-full object-contain rounded-lg shadow-2xl border-2 border-white/10">
+        </div>
+    </div>
 
+    <!-- JAVASCRIPT FOR LIGHTBOX FUNCTIONALITY -->
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
 
+        function openLightbox(element) {
+            // Get the source of the clicked image
+            const img = element.querySelector('img');
+            const src = img.src;
+            
+            // Set the lightbox image source
+            lightboxImg.src = src;
+            
+            // Show the lightbox
+            lightbox.classList.remove('hidden');
+            document.body.classList.add('no-scroll'); // Prevent background scrolling
+            
+            // Add animation class
+            lightboxImg.classList.add('lightbox-enter');
+            setTimeout(() => {
+                lightboxImg.classList.add('lightbox-enter-active');
+                lightboxImg.classList.remove('lightbox-enter');
+            }, 10);
+        }
 
-    
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.classList.remove('no-scroll');
+            lightboxImg.src = ''; // Clear source
+        }
+
+        // Close on clicking outside the image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="py-20 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-5 sm:px-6">
