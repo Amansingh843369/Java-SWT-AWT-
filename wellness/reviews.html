@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayusar Wellness - Camp Reviews</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              // Ayusar Theme Colors
+              leaf: {
+                900: '#1a2e1a', // Deep Green
+                800: '#2d4a2d',
+              },
+              gold: {
+                400: '#d4af37', // Gold accent
+                500: '#c5a028',
+              },
+              ink: '#0f172a', // Dark Slate
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+        /* Framer-style Gradient Border Effect */
+        .gradient-border {
+            position: relative;
+            background: #18181b; /* zinc-900 */
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem; 
+            padding: 1px; /* Border width */
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        /* Animation utilities */
+        .animate-slide-down { animation: slideDown 0.5s ease-out; }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+  </head>
+  <body
+    class=" text-white min-h-screen  selection:bg-gold-400/30 selection:text-white">
+
+    <!-- Background Ambient Glow -->
+
+    <!-- NAVIGATION BAR -->
+    <nav id="navbar"
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 animate-slide-down">
+
+      <!-- Green Background with Leaf Pattern (Default State) -->
+      <div id="navBackground"
+        class="absolute inset-0 bg-gradient-to-r from-[#1B5E20] via-[#2E7D32] to-[#388E3C] opacity-95 transition-all duration-300"></div>
+
+      <!-- Subtle Leaf Pattern Overlay -->
+      <div id="leafPattern"
+        class="absolute inset-0 opacity-10 transition-all duration-300"
+        style="background-image: url('./camps/images/leaf-pattern.png'); background-size: 200px; background-repeat: repeat;">
+      </div>
+
+      <div
+        class="relative max-w-7xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between transition-all duration-300"
+        id="navContainer">
+
+        <!-- Logo -->
+        <a href="index.html" aria-label="Ayusar Wellness home"
+          class="flex items-center gap-2.5 shrink-0">
+          <img id="navLogo" src="./camps/logo_wellness/ayusar_logo.png"
+            alt="Ayusar"
+            class="h-16 sm:h-20 md:h-24 w-auto object-contain drop-shadow-lg transition-all duration-300"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span
+            class="hidden text-2xl font-bold tracking-tight text-white">Ayusar.</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+          <a href="index.html"
+            class="nav-link text-sm font-medium text-white/90 hover:text-[#FBC02D] transition-colors duration-200">Home</a>
+          <a href="index.html#about"
+            class="nav-link text-sm font-medium text-white/90 hover:text-[#FBC02D] transition-colors duration-200">About</a>
+          <a href="index.html#services"
+            class="nav-link text-sm font-medium text-white/90 hover:text-[#FBC02D] transition-colors duration-200">Services</a>
+          <a href="reviews.html"
+            class="nav-link text-sm font-medium text-[#FBC02D] font-semibold transition-colors duration-200">Reviews</a>
+          <a href="index.html#contact"
+            class="nav-link text-sm font-medium text-white/90 hover:text-[#FBC02D] transition-colors duration-200">Contact</a>
+          <a href="index.html#contact"
+            class="ml-2 px-6 py-2.5 bg-[#FBC02D] text-[#1B5E20] rounded-full text-sm font-bold shadow-lg hover:bg-[#F9A825] hover:scale-105 active:scale-95 transition-all duration-200">
+            Book Consultation
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+          class="lg:hidden text-white text-2xl w-10 h-10 grid place-items-center hover:bg-white/10 rounded-lg transition-all duration-200">
+          ☰
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu"
+        class="hidden lg:hidden absolute w-full left-0 top-full shadow-2xl border-t border-white/10">
+
+        <!-- Mobile Menu Background -->
+        <div class="bg-gradient-to-b from-[#2E7D32] to-[#1B5E20]">
+
+          <a href="index.html"
+            class="block px-6 py-4 text-white/90 hover:bg-white/10 hover:text-[#FBC02D] font-medium transition-colors border-b border-white/5">
+            Home
+          </a>
+          <a href="index.html#about"
+            class="block px-6 py-4 text-white/90 hover:bg-white/10 hover:text-[#FBC02D] font-medium transition-colors border-b border-white/5">
+            About
+          </a>
+          <a href="index.html#services"
+            class="block px-6 py-4 text-white/90 hover:bg-white/10 hover:text-[#FBC02D] font-medium transition-colors border-b border-white/5">
+            Services
+          </a>
+          <a href="reviews.html"
+            class="block px-6 py-4 text-[#FBC02D] bg-white/5 font-semibold border-b border-white/5">
+            Reviews
+          </a>
+          <a href="index.html#contact"
+            class="block px-6 py-4 text-white/90 hover:bg-white/10 hover:text-[#FBC02D] font-medium transition-colors border-b border-white/5">
+            Contact
+          </a>
+
+          <div class="p-6">
+            <a href="index.html#contact"
+              class="block w-full text-center px-6 py-3 bg-[#FBC02D] text-[#1B5E20] rounded-full font-bold shadow-lg hover:bg-[#F9A825] transition-all">
+              Book Free Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Scroll Effect Script -->
+    <script>
+  const navbar = document.getElementById('navbar');
+  const navBackground = document.getElementById('navBackground');
+  const leafPattern = document.getElementById('leafPattern');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    // When scrolled down - WHITE background
+    if (currentScroll > 50) {
+      // Change to white background
+      navBackground.classList.remove('from-[#1B5E20]', 'via-[#2E7D32]', 'to-[#388E3C]', 'opacity-95');
+      navBackground.classList.add('bg-white', 'shadow-md');
+      
+      // Hide leaf pattern
+      leafPattern.style.opacity = '0';
+      
+      // Change text colors to dark for white background
+      navLinks.forEach(link => {
+        link.classList.remove('text-white/90');
+        link.classList.add('text-gray-800');
+      });
+      
+      // Change button color
+      const ctaButton = document.querySelector('#navContainer a:last-child');
+      if (ctaButton) {
+        ctaButton.classList.remove('bg-[#FBC02D]', 'text-[#1B5E20]');
+        ctaButton.classList.add('bg-[#2E7D32]', 'text-white');
+      }
+      
+      // Change hamburger button color
+      menuBtn.classList.remove('text-white');
+      menuBtn.classList.add('text-gray-800');
+      
+    } else {
+      // Back to top - GREEN background
+      navBackground.classList.remove('bg-white', 'shadow-md');
+      navBackground.classList.add('from-[#1B5E20]', 'via-[#2E7D32]', 'to-[#388E3C]', 'opacity-95');
+      
+      // Show leaf pattern
+      leafPattern.style.opacity = '0.1';
+      
+      // Change text colors back to white
+      navLinks.forEach(link => {
+        link.classList.remove('text-gray-800');
+        link.classList.add('text-white/90');
+      });
+      
+      // Change button color back
+      const ctaButton = document.querySelector('#navContainer a:last-child');
+      if (ctaButton) {
+        ctaButton.classList.remove('bg-[#2E7D32]', 'text-white');
+        ctaButton.classList.add('bg-[#FBC02D]', 'text-[#1B5E20]');
+      }
+      
+      // Change hamburger button color back
+      menuBtn.classList.remove('text-gray-800');
+      menuBtn.classList.add('text-white');
+    }
+    
+    lastScroll = currentScroll;
+  });
+
+  // Mobile Menu Toggle
+  menuBtn.addEventListener('click', () => {
+    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', !isExpanded);
+    mobileMenu.classList.toggle('hidden');
+    
+    // Change icon
+    menuBtn.textContent = isExpanded ? '☰' : '✕';
+  });
+
+  // Close mobile menu when clicking a link
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+</script>
+
+    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-60 pb-20">
+
+      <!-- Header Section -->
+      <div
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+        <div class="space-y-4">
+          <!-- Heading with Ayusar Brand Colors -->
+          <h1
+            class="text-4xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-[#2E7D32] via-[#5C9E46] to-[#FBC02D] bg-clip-text text-transparent drop-shadow-sm">
+            The Ayusar Experience.
+          </h1>
+          <p class="text-black text-lg max-w-xl leading-relaxed">
+            A glimpse into the memories created at our camps. See why hundreds
+            of
+            participants call this their second home.
+          </p>
+        </div>
+      </div>
+
+      <!-- BENTO GRID LAYOUT -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[280px]">
+
+        <!-- Card 1: Featured Large (Spans 2x2) -->
+        <!-- Note: data-src attribute added for lightbox source -->
+        <div
+          class="group gradient-border col-span-1 sm:col-span-2 row-span-2 overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-32-1784885613.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-70 group-hover:opacity-100 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-32-1784885613.mp4"
+              type="video/mp4">
+          </video>
+
+          <!-- Play Icon Indicator -->
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300">
+            <div
+              class="bg-white/20 backdrop-blur-md p-4 rounded-full border border-white/50 group-hover:bg-gold-400/80 transition-colors">
+              <svg class="w-8 h-8 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-6 flex flex-col justify-end z-10">
+            <div
+              class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <span
+                class="text-gold-400 text-xs font-bold uppercase tracking-wider mb-2 block">Featured
+                Review</span>
+              <h3 class="text-2xl font-semibold mb-1 text-white">Life-changing
+                experience</h3>
+              <p class="text-zinc-400 text-sm line-clamp-2">The camp exceeded
+                all my expectations...</p>
+            </div>
+          </div>
+          <div
+            class="absolute top-4 right-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md text-xs font-mono border border-white/10 text-white z-20">04:20</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-33-1784885631.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-33-1784885631.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span
+              class="text-xs font-medium text-white/90 drop-shadow-md">Rahul's
+              Journey</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">1:15</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-34-1784885767.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-34-1784885767.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span class="text-xs font-medium text-white/90 drop-shadow-md">Team
+              Building</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">0:45</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Wide -->
+        <div
+          class="group gradient-border col-span-1 sm:col-span-2 overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-35-1784885769.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-35-1784885769.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-4 rounded-full border border-white/50">
+              <svg class="w-8 h-8 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent p-6 flex flex-col justify-center z-10">
+            <h3
+              class="text-lg font-semibold mb-1 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 text-white">Adventure
+              Highlights</h3>
+            <p
+              class="text-zinc-400 text-xs max-w-xs translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">Best
+              moments from the trekking session.</p>
+          </div>
+          <div
+            class="absolute top-4 right-4 px-2 py-1 bg-black/50 backdrop-blur-md rounded-md text-xs font-mono border border-white/10 text-white z-20">2:30</div>
+        </div>
+
+        <!-- Card 5 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-36-1784885771.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-36-1784885771.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span class="text-xs font-medium text-white/90 drop-shadow-md">Night
+              Campfire</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">1:50</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-37-1784885774.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-37-1784885774.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span
+              class="text-xs font-medium text-white/90 drop-shadow-md">Morning
+              Yoga</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">0:55</span>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-38-1784885826.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-38-1784885826.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span class="text-xs font-medium text-white/90 drop-shadow-md">Water
+              Sports</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">3:10</span>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-39-1784885826.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-39-1784885826.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span class="text-xs font-medium text-white/90 drop-shadow-md">Final
+              Day</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">1:20</span>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-40-1784885827.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-40-1784885827.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span class="text-xs font-medium text-white/90 drop-shadow-md">Group
+              Photo</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">0:30</span>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-41-1784885827.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-41-1784885827.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span
+              class="text-xs font-medium text-white/90 drop-shadow-md">Testimonial
+              1</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">2:00</span>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('camps/videos/Harmony Wellness-42-1784885828.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="camps/videos/Harmony Wellness-42-1784885828.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span
+              class="text-xs font-medium text-white/90 drop-shadow-md">Testimonial
+              2</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">1:45</span>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div
+          class="group gradient-border overflow-hidden cursor-pointer relative video-card"
+          onclick="openLightbox('./camps/videos/Harmony-Wellness-43-1784885828.mp4')">
+          <video muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+            <source src="./camps/videos/Harmony-Wellness-43-1784885828.mp4"
+              type="video/mp4">
+          </video>
+          <div
+            class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-white/20 backdrop-blur-md p-3 rounded-full border border-white/50">
+              <svg class="w-6 h-6 text-white fill-current ml-1"
+                viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+          </div>
+          <div
+            class="absolute bottom-3 left-3 right-3 flex justify-between items-end z-10">
+            <span
+              class="text-xs font-medium text-white/90 drop-shadow-md">Testimonial
+              3</span>
+            <span
+              class="text-[10px] font-mono bg-black/60 px-1.5 py-0.5 rounded backdrop-blur-sm border border-white/10 text-white">1:10</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LIGHTBOX MODAL (Hidden by default) -->
+      <div id="videoLightbox"
+        class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 transition-opacity duration-300 opacity-0"
+        onclick="closeLightbox(event)">
+        <!-- Close Button -->
+        <button onclick="closeLightbox(event)"
+          class="absolute top-6 right-6 text-white hover:text-gold-400 transition-colors z-[101]">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+
+        <!-- Video Container -->
+        <div
+          class="relative w-full max-w-5xl aspect-video bg-black rounded-lg shadow-2xl overflow-hidden border border-white/10"
+          onclick="event.stopPropagation()">
+          <video id="lightboxVideo" controls
+            class="w-full h-full object-contain">
+            <source src type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-black text-white relative overflow-hidden">
+      <!-- Decorative gradient overlay -->
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 relative z-10">
+        <!-- Main Footer Content -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+          <!-- Brand Section -->
+          <div class="lg:col-span-1">
+            <div class="flex items-center gap-3 mb-5">
+              <a href="index.html" aria-label="Ayusar Wellness home"
+                class="flex items-center gap-2.5 shrink-0">
+                <img src="./camps/logo_wellness/ayusar_logo.png"
+                  alt="Ayusar Wellness Logo"
+                  class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-sm">
+              </a>
+
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Empowering individuals to take charge of their health naturally
+              through
+              Ayurveda, Naturopathy and holistic nutrition.
+            </p>
+            <!-- Social Links -->
+            <div class="flex gap-4">
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+                <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+                <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-400/20 flex items-center justify-center transition-all duration-300 group">
+                <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-semibold text-lg mb-5 text-white">Quick Links</h4>
+            <ul class="space-y-8">
+              <li>
+                <a href="index.html#services"
+                  class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="reviews.html"
+                  class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+Client Reviews
+                </a>
+              </li>
+              <li>
+                <a href="index.html#about"
+                  class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="index.html#contact"
+                  class="text-gray-300 hover:text-gold-400 transition-colors duration-300 inline-flex items-center gap-2 group">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-gold-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4 class="font-semibold text-lg mb-5 text-white">Get in Touch</h4>
+            <ul class="space-y-8">
+              <li class="flex items-start gap-3">
+
+                <a href="tel:+919536292362"
+                  class="text-gray-300 hover:text-gold-400 transition-colors">
+                  +91 95362 92362
+                </a>
+              </li>
+              <li class="flex items-start gap-3">
+
+                <a href="mailto:ayusarwellness@gmail.com"
+                  class="text-gray-300 hover:text-gold-400 transition-colors">
+                  ayusarwellness@gmail.com
+                </a>
+              </li>
+              <li class="flex items-start gap-3">
+
+                <span class="text-gray-300">Theog, Shimla, HP – 171201</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter / CTA -->
+          <div>
+            <h4 class="font-semibold text-lg mb-5 text-white">Stay Updated</h4>
+            <p class="text-gray-300 text-sm mb-4">Subscribe for wellness tips &
+              offers</p>
+            <form class="space-y-8">
+              <input
+                type="email"
+                placeholder="Your email address"
+                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition-all" />
+              <button
+                type="submit"
+                class="w-full px-6 py-3 bg-gold-400 hover:bg-gold-500 text-ink font-semibold rounded-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/10 pt-8">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+            <p>© 2026 Ayusar Wellness. All rights reserved.</p>
+            <div class="flex gap-6">
+              <a href="https://www.harmoneywellness.in" target="_blank"
+                class="hover:text-gold-400 transition-colors">
+                www.harmoneywellness.in
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCROLL SCRIPT -->
+
+    <!-- VIDEO CONTROL SCRIPT -->
+    <script>
+        const lightbox = document.getElementById('videoLightbox');
+        const lightboxVideo = document.getElementById('lightboxVideo');
+
+        // Function to Open Lightbox
+        function openLightbox(videoSrc) {
+            // Set the video source
+            lightboxVideo.src = videoSrc;
+            
+            // Show the lightbox
+            lightbox.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before changing opacity for transition
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 10);
+
+            // Auto play when opened
+            lightboxVideo.play();
+        }
+
+        // Function to Close Lightbox
+        function closeLightbox(event) {
+            // Prevent closing if clicking inside the video container (handled by stopPropagation in HTML)
+            // But just in case, we check if the click target is the background or close button
+            
+            // Hide the lightbox
+            lightbox.classList.add('opacity-0');
+            
+            // Wait for transition to finish before hiding completely
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightboxVideo.pause();
+                lightboxVideo.src = ""; // Clear source to stop buffering
+            }, 300);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+  </body>
+</html>
