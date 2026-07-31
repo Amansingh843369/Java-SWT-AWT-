@@ -10,172 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- GSAP for Animations -->
 </head>
-<body>
 
-
-
-  <!-- ================= TOP CONTACT & SOCIAL BAR ================= -->
-   <!-- ================= TOP BAR (BLACK & RED THEME) ================= -->
-<div class="bg-black text-gray-300 py-2.5 px-4 border-b border-neutral-800 text-xs sm:text-sm relative z-50">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-        
-        <!-- Direct Info Links -->
-        <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
-            <a href="tel:+919876543210" class="flex items-center gap-2 hover:text-red-500 transition-colors duration-200">
-                <i class="fas fa-phone-alt text-red-600"></i>
-                <span class="font-medium">+91 98765 43210</span>
-            </a>
-            <span class="hidden sm:inline text-neutral-700">|</span>
-            <a href="mailto:info@cityfocusmedia.in" class="flex items-center gap-2 hover:text-red-500 transition-colors duration-200">
-                <i class="fas fa-envelope text-red-600"></i>
-                <span class="font-medium">info@cityfocusmedia.in</span>
-            </a>
-            <span class="hidden md:inline text-neutral-700">|</span>
-            <div class="hidden md:flex items-center gap-2 text-gray-400">
-                <i class="fas fa-clock text-red-600"></i>
-                <span>Mon - Sat: 09:00 AM - 07:00 PM</span>
-            </div>
-        </div>
-
-        <!-- Social Media Handles -->
-        <div class="flex items-center gap-4">
-            <span class="text-gray-400 text-xs hidden lg:inline font-semibold tracking-wide uppercase">Follow Us:</span>
-            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
-                <i class="fab fa-facebook-f text-xs"></i>
-            </a>
-            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
-                <i class="fab fa-x-twitter text-xs"></i>
-            </a>
-            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
-                <i class="fab fa-linkedin-in text-xs"></i>
-            </a>
-            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
-                <i class="fab fa-instagram text-xs"></i>
-            </a>
-        </div>
-
-    </div>
-</div>
-
-    <!-- ================= MIDDLE BRANDING BAR ================= -->
-<div class="bg-white py-4 sm:py-5 px-4 shadow-sm relative z-40  ">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-        
-        <!-- Main Brand Logo (High Focus) -->
-        <a href="#" class="flex items-center group py-1">
-            <div class="relative h-10 sm:h-12 md:h-14 lg:h-16 w-auto flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                <img 
-                    src="City.webp" 
-                    alt="CityFocus Media Logo" 
-                    class="h-full w-auto object-contain filter drop-shadow-md group-hover:brightness-110 transition-all duration-300"  
-                />
-            </div>
-        </a>
-
-        <!-- Corporate Info Badges -->
-        <div class="hidden lg:flex gap-10">
-            <!-- Location -->
-            <div class="flex items-center gap-3 group cursor-pointer">
-                <div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-brand-navy group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 shadow-inner">
-                    <i class="fas fa-map-marker-alt text-lg"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Headquarters</p>
-                    <p class="text-sm font-semibold text-slate-600">Mumbai, Maharashtra</p>
-                </div>
-            </div>
-
-            <!-- Support -->
-            <div class="flex items-center gap-3 group cursor-pointer">
-                <div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-brand-navy group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 shadow-inner">
-                    <i class="fas fa-headset text-lg"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Consultation</p>
-                    <p class="text-sm font-semibold text-slate-600">Free Strategy Call</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-    <!-- ================= MAIN NAVIGATION BAR ================= -->
-    <div class="max-w-7xl mx-auto w-full px-0 sm:px-4 relative z-50 -mb-2">
-        <div class="bg-brand-navy shadow-2xl flex justify-around items-center sm:rounded-t-xl overflow-hidden border-t border-slate-800">
-            
-            <!-- Navigation Links -->
-            <nav class="hidden lg:flex justify-evenly items-center gap-8 px-8 py-4 text-sm font-semibold text-white w-full">
-                <a href="#" class="text-brand-orange border-b-2 border-brand-orange pb-1 flex items-center gap-2">
-                    <i class="fas fa-home text-xs"></i> Home
-                </a>
-                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
-                    About Us
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
-                    Services
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
-                    Portfolio
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
-                    Blogs
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                <a href="contact.html" class="hover:text-brand-orange transition-colors relative group py-1">
-                    Contact Us
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
-                </a>
-            </nav>
-            
-            <!-- Mobile Toggle Button -->
-            <div class="lg:hidden flex items-center justify-between w-full px-6 py-4 text-white">
-                <span class="font-bold tracking-wider text-sm text-slate-200">MENU</span>
-                <button id="mobile-menu-btn" class="focus:outline-none p-2 rounded bg-slate-800 hover:bg-brand-orange transition-colors">
-                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-
-            <!-- Get A Quote CTA -->
-            <a href="#quote" class="hidden md:flex bg-[red] hover:bg-brand-orangeHover text-white font-bold px-8 py-4 items-center justify-center transition-all duration-300 hover:shadow-lg gap-2 whitespace-nowrap">
-                <span>Get A Quote</span>
-                <i class="fas fa-arrow-right text-xs"></i>
-            </a>
-        </div>
-    </div>
-
-    <!-- Mobile Slide Drawer Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-brand-navy text-white px-6 py-6 border-t border-slate-800 shadow-2xl relative z-40">
-        <ul class="space-y-4 font-medium text-sm">
-            <li>
-                <a href="#" class="block text-brand-orange font-semibold py-1 border-b border-slate-800">Home</a>
-            </li>
-            <li>
-                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">About Us</a>
-            </li>
-            <li>
-                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Services</a>
-            </li>
-            <li>
-                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Portfolio</a>
-            </li>
-            <li>
-                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Blogs</a>
-            </li>
-            <li>
-                <a href="contact.html" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Contact Us</a>
-            </li>
-        </ul>
-        <a href="#quote" class="mt-6 block bg-brand-orange hover:bg-brand-orangeHover text-center py-3 rounded-lg text-white font-bold transition-colors shadow-lg">
-            Get A Free Proposal
-        </a>
-    </div>
-
-
-
- 
     <style>
         /* --- CSS VARIABLES (RED + WHITE THEME) --- */
         :root {
@@ -190,69 +25,13 @@
             --radius: 12px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background-color: var(--white);
-            color: var(--dark-text);
-            line-height: 1.6;
-        }
+         
+ 
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
         ul { list-style: none; }
 
-        /* --- NAVIGATION --- */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 5%;
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--dark-text);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i { color: var(--primary-red); }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a:hover { color: var(--primary-red); }
-
-        .btn-primary {
-            background-color: var(--primary-red);
-            color: var(--white);
-            padding: 0.7rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-red);
-            transform: translateY(-2px);
-        }
-
+        
         /* --- HERO SECTION --- */
         .hero {
             position: relative;
@@ -418,100 +197,172 @@
 
         .btn-submit:hover { background: var(--secondary-red); }
 
-        /* --- FAQ SECTION --- */
-        .faq-section {
-            padding: 5rem 5%;
-            background: var(--white);
-            max-width: 900px;
-            margin: 0 auto;
-        }
+       
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title span {
-            color: var(--primary-red);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--dark-text);
-        }
-
-        .accordion-item {
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-            background: var(--white);
-            transition: 0.3s;
-        }
-
-        .accordion-item:hover { border-color: #ddd; }
-
-        .accordion-header {
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--dark-text);
-        }
-
-        .accordion-icon {
-            font-size: 1.2rem;
-            color: var(--primary-red);
-            transition: 0.3s;
-        }
-
-        .accordion-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            background: #fafafa;
-        }
-
-        .accordion-body p {
-            padding: 0 1.5rem 1.5rem;
-            color: var(--light-text);
-            font-size: 0.95rem;
-        }
-
-        /* Active State for Accordion */
-        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
-        .accordion-item.active .accordion-body { max-height: 200px; /* Approximate height */ }
-
-        /* --- FOOTER --- */
-        footer {
-            background: var(--dark-text);
-            color: var(--white);
-            padding: 3rem 5%;
-            text-align: center;
-        }
-
-        .footer-logo { font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem; display: block;}
-        .copyright { color: #888; font-size: 0.9rem; }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2.5rem; }
-            .nav-links { display: none; } /* Simplified for mobile */
-            .form-group-row { grid-template-columns: 1fr; }
-        }
+        
     </style>
-</head>
 <body>
+
+
+   <!-- ================= TOP BAR (BLACK & RED THEME) ================= -->
+<div class="bg-black text-gray-300 py-2.5 px-4 border-b border-neutral-800 text-xs sm:text-sm relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+        
+        <!-- Direct Info Links -->
+        <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+            <a href="tel:+919876543210" class="flex items-center gap-2 hover:text-red-500 transition-colors duration-200">
+                <i class="fas fa-phone-alt text-red-600"></i>
+                <span class="font-medium">+91 98765 43210</span>
+            </a>
+            <span class="hidden sm:inline text-neutral-700">|</span>
+            <a href="mailto:info@cityfocusmedia.in" class="flex items-center gap-2 hover:text-red-500 transition-colors duration-200">
+                <i class="fas fa-envelope text-red-600"></i>
+                <span class="font-medium">info@cityfocusmedia.in</span>
+            </a>
+            <span class="hidden md:inline text-neutral-700">|</span>
+            <div class="hidden md:flex items-center gap-2 text-gray-400">
+                <i class="fas fa-clock text-red-600"></i>
+                <span>Mon - Sat: 09:00 AM - 07:00 PM</span>
+            </div>
+        </div>
+
+        <!-- Social Media Handles -->
+        <div class="flex items-center gap-4">
+            <span class="text-gray-400 text-xs hidden lg:inline font-semibold tracking-wide uppercase">Follow Us:</span>
+            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
+                <i class="fab fa-facebook-f text-xs"></i>
+            </a>
+            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
+                <i class="fab fa-x-twitter text-xs"></i>
+            </a>
+            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
+                <i class="fab fa-linkedin-in text-xs"></i>
+            </a>
+            <a href="#" class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center transition-all duration-300">
+                <i class="fab fa-instagram text-xs"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+    <!-- ================= MIDDLE BRANDING BAR ================= -->
+<div class="bg-white py-4 sm:py-5 px-4 shadow-sm relative z-40  ">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        
+        <!-- Main Brand Logo (High Focus) -->
+        <a href="#" class="flex items-center group py-1">
+            <div class="relative h-10 sm:h-12 md:h-14 lg:h-16 w-auto flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <img 
+                    src="City.webp" 
+                    alt="CityFocus Media Logo" 
+                    class="h-full w-auto object-contain filter drop-shadow-md group-hover:brightness-110 transition-all duration-300"  
+                />
+            </div>
+        </a>
+
+        <!-- Corporate Info Badges -->
+        <div class="hidden lg:flex gap-10">
+            <!-- Location -->
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-brand-navy group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fas fa-map-marker-alt text-lg"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Headquarters</p>
+                    <p class="text-sm font-semibold text-slate-600">Mumbai, Maharashtra</p>
+                </div>
+            </div>
+
+            <!-- Support -->
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-brand-navy group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 shadow-inner">
+                    <i class="fas fa-headset text-lg"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Consultation</p>
+                    <p class="text-sm font-semibold text-slate-600">Free Strategy Call</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+    <!-- ================= MAIN NAVIGATION BAR ================= -->
+    <div class="max-w-7xl mx-auto w-full px-0 sm:px-4 relative z-50 -mb-2">
+        <div class="bg-brand-navy shadow-2xl flex justify-around items-center sm:rounded-t-xl overflow-hidden border-t border-slate-800">
+            
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex justify-evenly items-center gap-8 px-8 py-4 text-sm font-semibold text-white w-full">
+                <a href="#" class="text-brand-orange border-b-2 border-brand-orange pb-1 flex items-center gap-2">
+                    <i class="fas fa-home text-xs"></i> Home
+                </a>
+                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
+                    About Us
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
+                    Services
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
+                    Portfolio
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-brand-orange transition-colors relative group py-1">
+                    Blogs
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="contact.html" class="hover:text-brand-orange transition-colors relative group py-1">
+                    Contact Us
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+            
+            <!-- Mobile Toggle Button -->
+            <div class="lg:hidden flex items-center justify-between w-full px-6 py-4 text-white">
+                <span class="font-bold tracking-wider text-sm text-slate-200">MENU</span>
+                <button id="mobile-menu-btn" class="focus:outline-none p-2 rounded bg-slate-800 hover:bg-brand-orange transition-colors">
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Get A Quote CTA -->
+            <a href="#quote" class="hidden md:flex bg-[red] hover:bg-brand-orangeHover text-white font-bold px-8 py-4 items-center justify-center transition-all duration-300 hover:shadow-lg gap-2 whitespace-nowrap">
+                <span>Get A Quote</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Slide Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brand-navy text-white px-6 py-6 border-t border-slate-800 shadow-2xl relative z-40">
+        <ul class="space-y-4 font-medium text-sm">
+            <li>
+                <a href="#" class="block text-brand-orange font-semibold py-1 border-b border-slate-800">Home</a>
+            </li>
+            <li>
+                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">About Us</a>
+            </li>
+            <li>
+                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Services</a>
+            </li>
+            <li>
+                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Portfolio</a>
+            </li>
+            <li>
+                <a href="#" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Blogs</a>
+            </li>
+            <li>
+                <a href="contact.html" class="block hover:text-brand-orange transition-colors py-1 border-b border-slate-800">Contact Us</a>
+            </li>
+        </ul>
+        <a href="#quote" class="mt-6 block bg-brand-orange hover:bg-brand-orangeHover text-center py-3 rounded-lg text-white font-bold transition-colors shadow-lg">
+            Get A Free Proposal
+        </a>
+    </div>
+
+
 
     
 
@@ -528,119 +379,252 @@
 
 
 
-    
-    
+<!-- Contact Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+            
+            <!-- Left: Image Card -->
+            <div class="relative rounded-2xl overflow-hidden shadow-xl h-[500px] group">
+                <!-- Updated Professional Agency Image -->
+                <img 
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                    alt="Digital Marketing Team" 
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                >
+                
+                <!-- Subtle Red Gradient Overlay for better text readability -->
+                <div class="absolute inset-0 bg-gradient-to-t from-red-900/80 via-transparent to-transparent pointer-events-none"></div>
+
+                <!-- Call Us Overlay Card -->
+                <div class="absolute bottom-6 left-6 right-6 bg-white p-5 rounded-xl shadow-lg flex items-center gap-4 border-l-4 border-[#d90429]">
+                    <div class="w-12 h-12 bg-[#d90429] rounded-full flex items-center justify-center text-white shrink-0">
+                        <i class="fa-solid fa-phone-volume text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium uppercase tracking-wide">Call Us Now</p>
+                        <p class="text-lg font-bold text-gray-900">(209) 555-0104</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Request Form (Unchanged as requested) -->
+            <div class="bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Request a Consultation</h2>
+                    <p class="text-gray-500">Complete the form and we'll audit your digital presence soon.</p>
+                </div>
+
+                <form class="space-y-5">
+                    <!-- Name Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">First Name</label>
+                            <input type="text" placeholder="John" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none transition-all duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Last Name</label>
+                            <input type="text" placeholder="Doe" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Contact Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+                            <input type="email" placeholder="john@company.com" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none transition-all duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Phone Number</label>
+                            <input type="tel" placeholder="+1 (555) 000-0000" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Service Dropdown -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Service Interested In</label>
+                        <div class="relative">
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none appearance-none cursor-pointer transition-all duration-300">
+                                <option>SEO Optimization</option>
+                                <option>Social Media Marketing</option>
+                                <option>PPC / Ads</option>
+                                <option>Content Strategy</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Message</label>
+                        <textarea rows="4" placeholder="Tell us about your project goals..." 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:border-[#d90429] focus:ring-4 focus:ring-red-100 outline-none resize-none transition-all duration-300"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="button" 
+                        class="w-full bg-[#d90429] hover:bg-[#ef233c] text-white font-bold py-4 px-6 rounded-lg shadow-lg shadow-red-200 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 mt-2">
+                        Send Request 
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 
 
 
 
-
-
-    <!-- FAQ Section (Digital Marketing Content) -->
-    <section class="faq-section">
-        <div class="section-title">
-            <span>FAQ</span>
-            <h2>Common Questions, Clearly Answered</h2>
-            <p style="color:var(--light-text); margin-top:10px;">Find answers regarding our marketing strategies, reporting, and process.</p>
+  <!-- FAQ Section - Strong & Bold Design -->
+<section class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+            <span class="inline-block py-1 px-3 rounded-full bg-red-50 text-[#d90429] text-sm font-bold tracking-wider uppercase mb-4">
+                FAQ
+            </span>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
+                Common Questions,<br>Clearly Answered
+            </h2>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Find answers regarding our marketing strategies, reporting, and process.
+            </p>
         </div>
 
-        <div class="accordion">
-            <!-- Item 1 -->
-            <div class="accordion-item active">
-                <div class="accordion-header">
-                    1. What digital marketing services do you offer?
-                    <i class="fa-solid fa-plus accordion-icon"></i>
-                </div>
-                <div class="accordion-body">
-                    <p>We provide a comprehensive range of services including Search Engine Optimization (SEO), Pay-Per-Click (PPC) advertising, Social Media Management, Content Marketing, Email Campaigns, and Brand Strategy development.</p>
+        <!-- Accordion Container -->
+        <div class="space-y-4">
+            
+            <!-- Item 1 (Active by default) -->
+            <div class="accordion-item active group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button class="accordion-header w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#d90429] transition-colors">
+                        1. What digital marketing services do you offer?
+                    </span>
+                    <i class="fa-solid fa-plus accordion-icon text-[#d90429] text-xl transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed text-base">
+                        We provide a comprehensive range of services including Search Engine Optimization (SEO), Pay-Per-Click (PPC) advertising, Social Media Management, Content Marketing, Email Campaigns, and Brand Strategy development.
+                    </div>
                 </div>
             </div>
 
             <!-- Item 2 -->
-            <div class="accordion-item">
-                <div class="accordion-header">
-                    2. How do I get started with your agency?
-                    <i class="fa-solid fa-plus accordion-icon"></i>
-                </div>
-                <div class="accordion-body">
-                    <p>Simply fill out the "Request a Consultation" form above or call us. We will schedule a free discovery call to understand your business goals and propose a tailored strategy.</p>
+            <div class="accordion-item group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button class="accordion-header w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#d90429] transition-colors">
+                        2. How do I get started with your agency?
+                    </span>
+                    <i class="fa-solid fa-plus accordion-icon text-[#d90429] text-xl transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed text-base">
+                        Simply fill out the "Request a Consultation" form above or call us. We will schedule a free discovery call to understand your business goals and propose a tailored strategy.
+                    </div>
                 </div>
             </div>
 
             <!-- Item 3 -->
-            <div class="accordion-item">
-                <div class="accordion-header">
-                    3. Do I need to provide content and creatives?
-                    <i class="fa-solid fa-plus accordion-icon"></i>
-                </div>
-                <div class="accordion-body">
-                    <p>Not necessarily. Our team includes copywriters and graphic designers who can create high-converting ad creatives and blog posts for you. However, we love collaborating if you have existing brand assets.</p>
+            <div class="accordion-item group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button class="accordion-header w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#d90429] transition-colors">
+                        3. Do I need to provide content and creatives?
+                    </span>
+                    <i class="fa-solid fa-plus accordion-icon text-[#d90429] text-xl transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed text-base">
+                        Not necessarily. Our team includes copywriters and graphic designers who can create high-converting ad creatives and blog posts for you. However, we love collaborating if you have existing brand assets.
+                    </div>
                 </div>
             </div>
 
             <!-- Item 4 -->
-            <div class="accordion-item">
-                <div class="accordion-header">
-                    4. Are your marketing experts certified?
-                    <i class="fa-solid fa-plus accordion-icon"></i>
-                </div>
-                <div class="accordion-body">
-                    <p>Yes, our team consists of certified professionals in Google Ads, HubSpot, Meta Blueprint, and SEO specialists with proven track records of ROI growth.</p>
+            <div class="accordion-item group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button class="accordion-header w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#d90429] transition-colors">
+                        4. Are your marketing experts certified?
+                    </span>
+                    <i class="fa-solid fa-plus accordion-icon text-[#d90429] text-xl transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed text-base">
+                        Yes, our team consists of certified professionals in Google Ads, HubSpot, Meta Blueprint, and SEO specialists with proven track records of ROI growth.
+                    </div>
                 </div>
             </div>
 
             <!-- Item 5 -->
-            <div class="accordion-item">
-                <div class="accordion-header">
-                    5. Can I change or cancel my marketing plan?
-                    <i class="fa-solid fa-plus accordion-icon"></i>
-                </div>
-                <div class="accordion-body">
-                    <p>We believe in results, not lock-in contracts. Most of our service plans are month-to-month, allowing you to scale up or pause services as your business needs change.</p>
+            <div class="accordion-item group border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300">
+                <button class="accordion-header w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#d90429] transition-colors">
+                        5. Can I change or cancel my marketing plan?
+                    </span>
+                    <i class="fa-solid fa-plus accordion-icon text-[#d90429] text-xl transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-body max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="px-6 pb-6 text-gray-600 leading-relaxed text-base">
+                        We believe in results, not lock-in contracts. Most of our service plans are month-to-month, allowing you to scale up or pause services as your business needs change.
+                    </div>
                 </div>
             </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <span class="footer-logo"><i class="fa-solid fa-chart-pie"></i> Cevira</span>
-        <p class="copyright">&copy; 2026 Cevira Digital Agency. All rights reserved.</p>
-    </footer>
-
-    <!-- JavaScript for Accordion -->
-    <script>
-        const accordions = document.querySelectorAll('.accordion-item');
-
-        accordions.forEach(item => {
-            const header = item.querySelector('.accordion-header');
+<!-- JavaScript for Smooth Accordion -->
+<script>
+    document.querySelectorAll('.accordion-header').forEach(button => {
+        button.addEventListener('click', () => {
+            const item = button.parentElement;
+            const body = item.querySelector('.accordion-body');
+            const icon = item.querySelector('.accordion-icon');
             
-            header.addEventListener('click', () => {
-                // Close others
-                accordions.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        otherItem.classList.remove('active');
-                        otherItem.querySelector('.accordion-icon').classList.remove('fa-minus');
-                        otherItem.querySelector('.accordion-icon').classList.add('fa-plus');
-                    }
-                });
-
-                // Toggle current
-                item.classList.toggle('active');
-                
-                // Toggle Icon
-                const icon = item.querySelector('.accordion-icon');
-                if(item.classList.contains('active')){
-                    icon.classList.remove('fa-plus');
-                    icon.classList.add('fa-minus');
-                } else {
-                    icon.classList.remove('fa-minus');
-                    icon.classList.add('fa-plus');
+            // Toggle current item
+            const isActive = item.classList.contains('active');
+            
+            // Close all other items first
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.accordion-body').style.maxHeight = null;
+                    otherItem.querySelector('.accordion-icon').classList.remove('rotate-45');
+                    otherItem.style.borderColor = '#e5e7eb'; // Reset border
                 }
             });
+
+            // Toggle clicked item
+            if (!isActive) {
+                item.classList.add('active');
+                body.style.maxHeight = body.scrollHeight + "px";
+                icon.classList.add('rotate-45'); // Rotate plus to X
+                item.style.borderColor = '#d90429'; // Red border on active
+            } else {
+                item.classList.remove('active');
+                body.style.maxHeight = null;
+                icon.classList.remove('rotate-45');
+                item.style.borderColor = '#e5e7eb';
+            }
         });
-    </script>
+    });
+
+    // Initialize first item height
+    window.addEventListener('DOMContentLoaded', () => {
+        const activeItem = document.querySelector('.accordion-item.active .accordion-body');
+        if(activeItem) activeItem.style.maxHeight = activeItem.scrollHeight + "px";
+    });
+</script>
 </body>
 </html>
 </body>
