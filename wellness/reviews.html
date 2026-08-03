@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ayusar Wellness - Camp Reviews</title>
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+      rel="stylesheet">
 
     <script>
       tailwind.config = {
@@ -73,38 +75,52 @@
       }
     </style>
   </head>
-  <body class="bg-[#050C08] text-gray-100 font-sans selection:bg-gold-500/30 selection:text-gold-400 antialiased overflow-x-hidden">
+  <body
+    class="bg-[#050C08] text-gray-100 font-sans selection:bg-gold-500/30 selection:text-gold-400 antialiased overflow-x-hidden">
 
     <!-- NAVIGATION BAR -->
-    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 animate-slide-down">
+    <nav id="navbar"
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 animate-slide-down">
 
       <!-- Background with Leaf Pattern -->
-      <div id="navBackground" class="absolute inset-0 bg-gradient-to-r from-leaf-950 via-leaf-900 to-leaf-950 opacity-95 transition-all duration-300 border-b border-white/10"></div>
+      <div id="navBackground"
+        class="absolute inset-0 bg-gradient-to-r from-leaf-950 via-leaf-900 to-leaf-950 opacity-95 transition-all duration-300 border-b border-white/10"></div>
 
       <!-- Subtle Leaf Pattern Overlay -->
-      <div id="leafPattern" class="absolute inset-0 opacity-10 transition-all duration-300"
+      <div id="leafPattern"
+        class="absolute inset-0 opacity-10 transition-all duration-300"
         style="background-image: url('./camps/images/leaf-pattern.png'); background-size: 200px; background-repeat: repeat;">
       </div>
 
-      <div class="relative max-w-7xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between transition-all duration-300" id="navContainer">
+      <div
+        class="relative max-w-7xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between transition-all duration-300"
+        id="navContainer">
 
         <!-- Logo -->
-        <a href="index.html" aria-label="Ayusar Wellness home" class="flex items-center gap-3 shrink-0 group">
+        <a href="index.html" aria-label="Ayusar Wellness home"
+          class="flex items-center gap-3 shrink-0 group">
           <img id="navLogo" src="./camps/logo_wellness/ayusar_logo.png"
             alt="Ayusar"
             class="h-12 sm:h-16 md:h-18 w-auto object-contain drop-shadow-md transition-all duration-300 group-hover:scale-105"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
-          <span class="hidden text-2xl font-bold font-serif tracking-tight text-white">Ayusar.</span>
+          <span
+            class="hidden text-2xl font-bold font-serif tracking-tight text-white">Ayusar.</span>
         </a>
 
         <!-- Desktop Links -->
         <div class="hidden lg:flex items-center gap-8">
-          <a href="index.html" class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Home</a>
-          <a href="index.html#about" class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">About</a>
-          <a href="index.html#services" class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Services</a>
-          <a href="reviews.html" class="nav-link text-sm font-semibold text-gold-400 border-b-2 border-gold-400 pb-0.5">Reviews</a>
-          <a href="index.html#contact" class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Contact</a>
-          <a href="index.html#contact" class="ml-2 px-6 py-2.5 bg-gradient-to-r from-gold-400 to-gold-500 text-leaf-950 rounded-full text-sm font-bold shadow-lg hover:shadow-gold-500/20 hover:scale-105 active:scale-95 transition-all duration-200">
+          <a href="index.html"
+            class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Home</a>
+          <a href="index.html#about"
+            class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">About</a>
+          <a href="index.html#services"
+            class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Services</a>
+          <a href="reviews.html"
+            class="nav-link text-sm font-semibold text-gold-400 border-b-2 border-gold-400 pb-0.5">Reviews</a>
+          <a href="index.html#contact"
+            class="nav-link text-sm font-medium text-gray-200 hover:text-gold-400 transition-colors duration-200">Contact</a>
+          <a href="index.html#contact"
+            class="ml-2 px-6 py-2.5 bg-gradient-to-r from-gold-400 to-gold-500 text-leaf-950 rounded-full text-sm font-bold shadow-lg hover:shadow-gold-500/20 hover:scale-105 active:scale-95 transition-all duration-200">
             Book Consultation
           </a>
         </div>
@@ -117,16 +133,23 @@
       </div>
 
       <!-- Mobile Menu -->
-      <div id="mobileMenu" class="hidden lg:hidden absolute w-full left-0 top-full shadow-2xl border-t border-white/10 backdrop-blur-xl">
+      <div id="mobileMenu"
+        class="hidden lg:hidden absolute w-full left-0 top-full shadow-2xl border-t border-white/10 backdrop-blur-xl">
         <div class="bg-leaf-950/95 px-4 py-6 space-y-3">
-          <a href="index.html" class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Home</a>
-          <a href="index.html#about" class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">About</a>
-          <a href="index.html#services" class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Services</a>
-          <a href="reviews.html" class="block px-4 py-3 text-gold-400 bg-white/5 font-semibold rounded-lg">Reviews</a>
-          <a href="index.html#contact" class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Contact</a>
+          <a href="index.html"
+            class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Home</a>
+          <a href="index.html#about"
+            class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">About</a>
+          <a href="index.html#services"
+            class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Services</a>
+          <a href="reviews.html"
+            class="block px-4 py-3 text-gold-400 bg-white/5 font-semibold rounded-lg">Reviews</a>
+          <a href="index.html#contact"
+            class="block px-4 py-3 text-gray-200 hover:bg-white/5 hover:text-gold-400 rounded-lg font-medium transition-colors">Contact</a>
 
           <div class="pt-4">
-            <a href="index.html#contact" class="block w-full text-center px-6 py-3.5 bg-gradient-to-r from-gold-400 to-gold-500 text-leaf-950 rounded-full font-bold shadow-lg transition-all">
+            <a href="index.html#contact"
+              class="block w-full text-center px-6 py-3.5 bg-gradient-to-r from-gold-400 to-gold-500 text-leaf-950 rounded-full font-bold shadow-lg transition-all">
               Book Free Consultation
             </a>
           </div>
@@ -207,36 +230,49 @@
     </script>
 
     <!-- HERO SECTION -->
-    <section class="relative w-full pt-36 pb-20 md:pt-48 md:pb-28 px-6 sm:px-12 lg:px-20 overflow-hidden bg-gradient-to-b from-leaf-950 via-leaf-900/60 to-[#050C08]">
-      
+    <section
+      class="relative w-full pt-36 pb-20 md:pt-48 md:pb-28 px-6 sm:px-12 lg:px-20 overflow-hidden bg-gradient-to-b from-leaf-950 via-leaf-900/60 to-[#050C08]">
+
       <!-- Decorative Background Glows -->
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-leaf-600/20 blur-[120px] rounded-full pointer-events-none"></div>
-      <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-gold-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+      <div
+        class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-leaf-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+      <div
+        class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-gold-500/10 blur-[100px] rounded-full pointer-events-none"></div>
 
       <div class="relative max-w-5xl mx-auto text-center">
-        
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold-400/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 shadow-xl">
+
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold-400/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 shadow-xl">
           <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
           Holistic Healing & Balance
         </div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-white mb-6 leading-tight">
+        <h1
+          class="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-white mb-6 leading-tight">
           Ayusar Wellness
         </h1>
 
-        <p class="text-gray-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto font-light">
-          Ayusar Wellness is a leading wellness organization helping people achieve better health through Ayurveda, Naturopathy and holistic nutrition. We believe a healthy body naturally maintains balance when given the right support.
+        <p
+          class="text-gray-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto font-light">
+          Ayusar Wellness is a leading wellness organization helping people
+          achieve better health through Ayurveda, Naturopathy and holistic
+          nutrition. We believe a healthy body naturally maintains balance when
+          given the right support.
         </p>
 
         <!-- Dynamic stats/feature pills -->
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium text-gray-300">
-          <div class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
-              Authentic Ayurveda
+        <div
+          class="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium text-gray-300">
+          <div
+            class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
+            Authentic Ayurveda
           </div>
-          <div class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
-             Naturopathy Care
+          <div
+            class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
+            Naturopathy Care
           </div>
-          <div class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
+          <div
+            class="px-5 py-2.5 rounded-2xl glass-card flex items-center gap-2">
             Holistic Nutrition
           </div>
         </div>
@@ -245,195 +281,322 @@
     </section>
 
     <!-- SECTION TITLE FOR REVIEWS -->
-    <div class="max-w-7xl mx-auto px-6 pt-6 pb-2 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 mb-12">
+    <div
+      class="max-w-7xl mx-auto px-6 pt-6 pb-2 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 mb-12">
       <div>
-        <span class="text-gold-400 text-xs font-bold tracking-widest uppercase">Client Testimonials</span>
-        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">Real Healing Experiences</h2>
+        <span
+          class="text-gold-400 text-xs font-bold tracking-widest uppercase">Client
+          Testimonials</span>
+        <h2
+          class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">Real
+          Healing Experiences</h2>
       </div>
-      <p class="text-gray-400 text-xs sm:text-sm mt-2 md:mt-0">Click any card to watch full video reviews on Facebook</p>
+      <p class="text-gray-400 text-xs sm:text-sm mt-2 md:mt-0">Click any card to
+        watch full video reviews on Facebook</p>
     </div>
 
     <!-- GALLERY GRID SECTION -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-32">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+      <div
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
 
         <!-- Card 1 -->
-        <a href="https://www.facebook.com/share/r/1BMfiQQXNC/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/r/1BMfiQQXNC/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (9).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Herbs">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (9).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Herbs">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 2 -->
-        <a href="https://www.facebook.com/share/v/1DVxx9YHok/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/1DVxx9YHok/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (10).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Spices">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (10).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Spices">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 3 -->
-        <a href="https://www.facebook.com/share/v/14ckqeKWPcf/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/14ckqeKWPcf/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (11).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Tea">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (11).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Tea">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 4 -->
-        <a href="https://www.facebook.com/share/v/192gbgWEEm/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/192gbgWEEm/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (12).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (12).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 5 -->
-        <a href="https://www.facebook.com/share/v/1Cs7nyK9yi/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/1Cs7nyK9yi/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (13).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (13).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 6 -->
-        <a href="https://www.facebook.com/share/v/1acHo5wKA7/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/1acHo5wKA7/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (14).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (14).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 7 -->
-        <a href="https://www.facebook.com/share/v/18zitYqCSR/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/18zitYqCSR/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (15).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (15).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 8 -->
-        <a href="https://www.facebook.com/share/v/1GoSEBACSZ/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/1GoSEBACSZ/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (16).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (16).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 9 -->
-        <a href="https://www.facebook.com/share/v/14mj9Buf1HH/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/14mj9Buf1HH/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (17).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (17).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 10 -->
-        <a href="https://www.facebook.com/share/v/192gbgWEEm/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/192gbgWEEm/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (18).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (18).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 11 -->
-        <a href="https://www.facebook.com/share/v/1BXvTZ2geM/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/v/1BXvTZ2geM/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (19).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (19).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
         <!-- Card 12 -->
-        <a href="https://www.facebook.com/share/r/1BZ5WS4QJr/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.facebook.com/share/r/1BZ5WS4QJr/" target="_blank"
+          rel="noopener noreferrer"
           class="group relative aspect-square overflow-hidden rounded-2xl glass-card card-hover-glow transition-all duration-500 hover:-translate-y-2">
-          <img src="./camps/reviews/wellness (20).jpeg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" alt="Wellness">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          <img src="./camps/reviews/wellness (20).jpeg"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            alt="Wellness">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-300"></div>
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center p-4">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             </div>
-            <span class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch Review</span>
+            <span
+              class="mt-3 text-xs font-semibold text-white tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">Watch
+              Review</span>
           </div>
         </a>
 
@@ -441,40 +604,56 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-black text-white relative overflow-hidden border-t border-white/10">
-      <div class="absolute inset-0 bg-gradient-to-t from-leaf-950/80 to-transparent pointer-events-none"></div>
+    <footer
+      class="bg-black text-white relative overflow-hidden border-t border-white/10">
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-leaf-950/80 to-transparent pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 relative z-10">
-        
+
         <!-- Main Footer Content -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
 
           <!-- Brand Section -->
           <div class="lg:col-span-1">
             <div class="flex items-center gap-3 mb-5">
-              <a href="index.html" aria-label="Ayusar Wellness home" class="flex items-center gap-2.5 shrink-0">
-                <img src="./camps/logo_wellness/ayusar_logo.png" alt="Ayusar Wellness Logo" class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-sm">
+              <a href="index.html" aria-label="Ayusar Wellness home"
+                class="flex items-center gap-2.5 shrink-0">
+                <img src="./camps/logo_wellness/ayusar_logo.png"
+                  alt="Ayusar Wellness Logo"
+                  class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-sm">
               </a>
             </div>
             <p class="text-gray-400 text-sm leading-relaxed mb-6 font-light">
-              Empowering individuals to take charge of their health naturally through Ayurveda, Naturopathy and holistic nutrition.
+              Empowering individuals to take charge of their health naturally
+              through Ayurveda, Naturopathy and holistic nutrition.
             </p>
-            
+
             <!-- Social Links -->
             <div class="flex gap-3">
               <!-- Facebook Icon 1 -->
-              <a href="https://www.facebook.com/harmonywellness25" target="_blank"
+              <a href="https://www.facebook.com/harmonywellness25"
+                target="_blank"
                 class="w-10 h-10 rounded-xl glass-card hover:bg-gold-400 hover:text-leaf-950 flex items-center justify-center transition-all duration-300 group">
-                <svg class="w-5 h-5 text-gray-300 group-hover:text-leaf-950 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                <svg
+                  class="w-5 h-5 text-gray-300 group-hover:text-leaf-950 transition-colors"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
               </a>
 
               <!-- Facebook Icon 2 (Dhruvansh Wellness) -->
-              <a href="https://www.facebook.com/people/Dhruvansh-Wellness-Healthcare-Centre-Rohru/100090014958512/?rdid=n2RNRpcvsowyOuOD&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BZaAdhZi5%2F" target="_blank"
+              <a
+                href="https://www.facebook.com/people/Dhruvansh-Wellness-Healthcare-Centre-Rohru/100090014958512/?rdid=n2RNRpcvsowyOuOD&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BZaAdhZi5%2F"
+                target="_blank"
                 class="w-10 h-10 rounded-xl glass-card hover:bg-gold-400 hover:text-leaf-950 flex items-center justify-center transition-all duration-300 group">
-                <svg class="w-5 h-5 text-gray-300 group-hover:text-leaf-950 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                <svg
+                  class="w-5 h-5 text-gray-300 group-hover:text-leaf-950 transition-colors"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
               </a>
             </div>
@@ -482,25 +661,31 @@
 
           <!-- Quick Links -->
           <div>
-            <h4 class="font-bold text-base tracking-wider uppercase text-white mb-5">Quick Links</h4>
+            <h4
+              class="font-bold text-base tracking-wider uppercase text-white mb-5">Quick
+              Links</h4>
             <ul class="space-y-3 text-sm">
               <li>
-                <a href="index.html#services" class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
+                <a href="index.html#services"
+                  class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
                   <span class="text-gold-400 text-xs">›</span> Services
                 </a>
               </li>
               <li>
-                <a href="reviews.html" class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
+                <a href="reviews.html"
+                  class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
                   <span class="text-gold-400 text-xs">›</span> Client Reviews
                 </a>
               </li>
               <li>
-                <a href="index.html#about" class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
+                <a href="index.html#about"
+                  class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
                   <span class="text-gold-400 text-xs">›</span> About Us
                 </a>
               </li>
               <li>
-                <a href="index.html#contact" class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
+                <a href="index.html#contact"
+                  class="text-gray-400 hover:text-gold-400 transition-colors duration-200 flex items-center gap-2">
                   <span class="text-gold-400 text-xs">›</span> Contact
                 </a>
               </li>
@@ -509,31 +694,40 @@
 
           <!-- Contact Info -->
           <div>
-            <h4 class="font-bold text-base tracking-wider uppercase text-white mb-5">Get in Touch</h4>
+            <h4
+              class="font-bold text-base tracking-wider uppercase text-white mb-5">Get
+              in Touch</h4>
             <ul class="space-y-4 text-sm">
               <li class="flex items-start gap-3">
                 <span class="text-gold-400 font-bold">📞</span>
-                <a href="tel:+919536292362" class="text-gray-400 hover:text-gold-400 transition-colors">
+                <a href="tel:+919536292362"
+                  class="text-gray-400 hover:text-gold-400 transition-colors">
                   +91 95362 92362
                 </a>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-gold-400 font-bold">✉️</span>
-                <a href="mailto:ayusarwellness@gmail.com" class="text-gray-400 hover:text-gold-400 transition-colors">
+                <a href="mailto:ayusarwellness@gmail.com"
+                  class="text-gray-400 hover:text-gold-400 transition-colors">
                   ayusarwellness@gmail.com
                 </a>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-gold-400 font-bold">📍</span>
-                <span class="text-gray-400 leading-relaxed">VERMA NIWAS, 1ST FLOOR, MAHINDRA FINANCE, PO THEOG, DISTT SHIMLA, HIMACHAL PRADESH, PIN 171201, Theog, India, 171201</span>
+                <span class="text-gray-400 leading-relaxed">VERMA NIWAS, 1ST
+                  FLOOR, MAHINDRA FINANCE, PO THEOG, DISTT SHIMLA, HIMACHAL
+                  PRADESH, PIN 171201, Theog, India, 171201</span>
               </li>
             </ul>
           </div>
 
           <!-- Newsletter / CTA -->
           <div>
-            <h4 class="font-bold text-base tracking-wider uppercase text-white mb-5">Stay Updated</h4>
-            <p class="text-gray-400 text-sm mb-4">Subscribe for wellness tips & offers</p>
+            <h4
+              class="font-bold text-base tracking-wider uppercase text-white mb-5">Stay
+              Updated</h4>
+            <p class="text-gray-400 text-sm mb-4">Subscribe for wellness tips &
+              offers</p>
             <form class="space-y-3" onsubmit="event.preventDefault();">
               <input
                 type="email"
@@ -550,10 +744,12 @@
 
         <!-- Bottom Bar -->
         <div class="border-t border-white/10 pt-8 mt-12">
-          <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+          <div
+            class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
             <p>© 2026 Ayusar Wellness. All rights reserved.</p>
             <div class="flex gap-6">
-              <a href="https://www.harmoneywellness.in" target="_blank" class="hover:text-gold-400 transition-colors">
+              <a href="https://www.harmoneywellness.in" target="_blank"
+                class="hover:text-gold-400 transition-colors">
                 www.harmoneywellness.in
               </a>
             </div>
