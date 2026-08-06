@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedLine Agency — 10+ Years of Digital Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash/lodash.min.js"></script>
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#E60012',
+                        'brand-dark': '#B3000E',
+                        'brand-light': '#FF1A2D',
+                        dark: '#0D0D0D',
+                        'dark-2': '#1A1A1A',
+                    },
+                    fontFamily: {
+                        heading: ['"Segoe UI"', 'sans-serif'],
+                        body: ['"Segoe UI"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #0D0D0D 0%, #1a0000 50%, #0D0D0D 100%); }
+        .red-gradient { background: linear-gradient(135deg, #E60012 0%, #FF1A2D 100%); }
+        .card-hover { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(230, 0, 18, 0.15); }
+        .blog-card:hover .blog-img { transform: scale(1.1); }
+        .blog-img { transition: transform 0.5s ease; }
+        .nav-link { position: relative; }
+        .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:#E60012; transition: width 0.3s; }
+        .nav-link:hover::after { width:100%; }
+        .stat-number { background: linear-gradient(135deg, #E60012, #FF6B6B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: #E60012; border-radius: 10px; }
+        .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+        .pulse-red { animation: pulseRed 2s infinite; }
+        @keyframes pulseRed { 0%,100%{ box-shadow: 0 0 0 0 rgba(230,0,18,0.4); } 50%{ box-shadow: 0 0 0 15px rgba(230,0,18,0); } }
+        .skill-bar { transition: width 1.5s ease; }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800 overflow-x-hidden">
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav id="navbar"
+      class="fixed top-0 w-full z-50 transition-all duration-500 bg-dark/95 backdrop-blur-md border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <a href="#" class="flex items-center space-x-2">
+            <div
+              class="w-10 h-10 red-gradient rounded-lg flex items-center justify-center">
+              <i class="fas fa-bolt text-white text-xl"></i>
+            </div>
+            <span class="text-2xl font-black text-white">Red<span
+                class="text-brand">Line</span></span>
+          </a>
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home"
+              class="nav-link text-white/80 hover:text-white font-medium transition">Home</a>
+            <a href="#about"
+              class="nav-link text-white/80 hover:text-white font-medium transition">About</a>
+            <a href="#services"
+              class="nav-link text-white/80 hover:text-white font-medium transition">Services</a>
+            <a href="#blogs"
+              class="nav-link text-white/80 hover:text-white font-medium transition">Blogs</a>
+            <a href="#contact"
+              class="nav-link text-white/80 hover:text-white font-medium transition">Contact</a>
+            <a href="#contact"
+              class="red-gradient text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg hover:shadow-red-500/30 transition-all transform hover:scale-105">
+              Get Started <i class="fas fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+          <!-- Mobile Toggle -->
+          <button id="mobileMenuBtn" class="md:hidden text-white text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobileMenu"
+        class="hidden md:hidden bg-dark-2 border-t border-white/10">
+        <div class="px-4 py-6 space-y-4">
+          <a href="#home"
+            class="block text-white/80 hover:text-brand font-medium py-2 border-b border-white/5">Home</a>
+          <a href="#about"
+            class="block text-white/80 hover:text-brand font-medium py-2 border-b border-white/5">About</a>
+          <a href="#services"
+            class="block text-white/80 hover:text-brand font-medium py-2 border-b border-white/5">Services</a>
+          <a href="#blogs"
+            class="block text-white/80 hover:text-brand font-medium py-2 border-b border-white/5">Blogs</a>
+          <a href="#contact"
+            class="block text-white/80 hover:text-brand font-medium py-2 border-b border-white/5">Contact</a>
+          <a href="#contact"
+            class="block red-gradient text-white text-center px-6 py-3 rounded-full font-semibold mt-4">Get
+            Started</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="home"
+      class="hero-gradient min-h-screen flex items-center pt-20 relative overflow-hidden">
+      <!-- Background Decorations -->
+      <div
+        class="absolute top-20 right-0 w-96 h-96 bg-brand/5 rounded-full blur-3xl"></div>
+      <div
+        class="absolute bottom-0 left-0 w-72 h-72 bg-brand/5 rounded-full blur-3xl"></div>
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand/3 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="fade-in">
+            <div
+              class="inline-flex items-center bg-brand/10 border border-brand/30 rounded-full px-4 py-2 mb-6">
+              <span
+                class="w-2 h-2 bg-brand rounded-full mr-2 animate-pulse"></span>
+              <span class="text-brand font-semibold text-sm">🏆 10+ Years of
+                Excellence</span>
+            </div>
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-tight mb-6">
+              We Build
+              <span class="relative">
+                <span class="text-brand">Digital</span>
+              </span>
+              <br>Experiences That
+              <br><span class="text-white/60">Actually Work.</span>
+            </h1>
+            <p
+              class="text-white/60 text-lg sm:text-xl max-w-lg mb-8 leading-relaxed">
+              From stunning websites to powerful apps — we craft digital
+              solutions that drive real results for businesses worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mb-12">
+              <a href="#services"
+                class="red-gradient text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-red-500/30 transition-all transform hover:scale-105 text-center pulse-red">
+                Our Services <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+              <a href="#about"
+                class="border-2 border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all text-center">
+                <i class="fas fa-play mr-2"></i> Learn More
+              </a>
+            </div>
+            <!-- Mini Stats -->
+            <div class="grid grid-cols-3 gap-6">
+              <div>
+                <div class="text-3xl font-black text-brand">500+</div>
+                <div class="text-white/40 text-sm mt-1">Projects Done</div>
+              </div>
+              <div>
+                <div class="text-3xl font-black text-brand">200+</div>
+                <div class="text-white/40 text-sm mt-1">Happy Clients</div>
+              </div>
+              <div>
+                <div class="text-3xl font-black text-brand">50+</div>
+                <div class="text-white/40 text-sm mt-1">Team Members</div>
+              </div>
+            </div>
+          </div>
+          <!-- Right Image -->
+          <div class="relative fade-in hidden lg:block">
+            <div class="relative">
+              <div
+                class="absolute -inset-4 red-gradient rounded-3xl opacity-20 blur-xl"></div>
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=700&fit=crop"
+                alt="Team working"
+                class="relative rounded-3xl shadow-2xl w-full object-cover h-[550px]">
+              <!-- Floating Card -->
+              <div
+                class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-5 shadow-2xl">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-12 h-12 red-gradient rounded-xl flex items-center justify-center">
+                    <i class="fas fa-check text-white text-xl"></i>
+                  </div>
+                  <div>
+                    <div class="font-bold text-gray-900">10+ Years</div>
+                    <div class="text-gray-500 text-sm">Experience</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Floating Badge -->
+              <div
+                class="absolute -top-4 -right-4 bg-brand text-white rounded-2xl p-4 shadow-2xl">
+                <div class="text-2xl font-black">98%</div>
+                <div class="text-xs opacity-80">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOGS SECTION ⭐ ===================== -->
+    <section id="blogs" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <div
+            class="inline-flex items-center bg-red-50 border border-red-200 rounded-full px-4 py-2 mb-6">
+            <span class="text-brand font-semibold text-sm"><i
+                class="fas fa-newspaper mr-2"></i>Our Blog</span>
+          </div>
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+            Latest <span class="text-brand">Articles</span> & Insights
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Stay updated with the latest trends, tips, and insights from our
+            expert team.
+          </p>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Blog Card 1 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop"
+                alt="Blog 1" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Web
+                  Dev</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 5 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> Jan 15, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Rahul Sharma</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                The Future of Web Development: Trends to Watch in 2026
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                Explore the cutting-edge technologies and frameworks that are
+                shaping the future of web development this year.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Blog Card 2 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop"
+                alt="Blog 2" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Design</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 4 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> Feb 02, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Priya Patel</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                UI/UX Design Principles That Convert Visitors Into Customers
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                Learn the fundamental design principles that can dramatically
+                improve your website's conversion rate.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Blog Card 3 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=500&h=300&fit=crop"
+                alt="Blog 3" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Marketing</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 6 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> Feb 20, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Amit Kumar</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                SEO Strategies That Actually Work: A Complete Guide for 2026
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                Discover proven SEO techniques and strategies that will help
+                your website rank higher on search engines.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Blog Card 4 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&h=300&fit=crop"
+                alt="Blog 4" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Mobile</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 7 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> Mar 10, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Sneha Reddy</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                Building Cross-Platform Mobile Apps with React Native & Flutter
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                A comprehensive comparison of the two most popular frameworks
+                for building cross-platform mobile applications.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Blog Card 5 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&h=300&fit=crop"
+                alt="Blog 5" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Security</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 5 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> Apr 05, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Vikram Singh</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                Cybersecurity Best Practices Every Business Must Follow
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                Protect your business from cyber threats with these essential
+                security practices and implementation tips.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Blog Card 6 -->
+          <article
+            class="blog-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group">
+            <div class="relative overflow-hidden h-56">
+              <img
+                src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=500&h=300&fit=crop"
+                alt="Blog 6" class="blog-img w-full h-full object-cover">
+              <div class="absolute top-4 left-4">
+                <span
+                  class="red-gradient text-white text-xs font-bold px-3 py-1.5 rounded-full">Business</span>
+              </div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-sm"><i
+                    class="far fa-clock mr-1"></i> 8 min read</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div
+                class="flex items-center text-gray-400 text-sm mb-3 space-x-4">
+                <span><i class="far fa-calendar mr-1"></i> May 18, 2026</span>
+                <span><i class="far fa-user mr-1"></i> Neha Gupta</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-gray-900 mb-3 group-hover:text-brand transition-colors leading-snug">
+                How AI is Transforming the Digital Agency Landscape in 2026
+              </h3>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                Artificial Intelligence is revolutionizing how agencies work.
+                Learn how to leverage AI tools for better results.
+              </p>
+              <a href="#"
+                class="text-brand font-semibold inline-flex items-center hover:gap-3 transition-all text-sm">
+                Read More <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-14">
+          <a href="#"
+            class="inline-flex items-center border-2 border-brand text-brand px-10 py-4 rounded-full font-bold text-lg hover:bg-brand hover:text-white transition-all transform hover:scale-105">
+            View All Articles <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center items-center space-x-2 mt-8">
+          <button
+            class="w-10 h-10 rounded-full border border-gray-300 text-gray-500 hover:border-brand hover:text-brand transition flex items-center justify-center">
+            <i class="fas fa-chevron-left text-sm"></i>
+          </button>
+          <button
+            class="w-10 h-10 rounded-full red-gradient text-white font-bold flex items-center justify-center">1</button>
+          <button
+            class="w-10 h-10 rounded-full border border-gray-300 text-gray-700 hover:border-brand hover:text-brand transition font-medium flex items-center justify-center">2</button>
+          <button
+            class="w-10 h-10 rounded-full border border-gray-300 text-gray-700 hover:border-brand hover:text-brand transition font-medium flex items-center justify-center">3</button>
+          <span class="text-gray-400 px-2">...</span>
+          <button
+            class="w-10 h-10 rounded-full border border-gray-300 text-gray-700 hover:border-brand hover:text-brand transition font-medium flex items-center justify-center">10</button>
+          <button
+            class="w-10 h-10 rounded-full border border-gray-300 text-gray-500 hover:border-brand hover:text-brand transition flex items-center justify-center">
+            <i class="fas fa-chevron-right text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER / CTA SECTION ===================== -->
+    <section class="hero-gradient py-24 relative overflow-hidden">
+      <div
+        class="absolute top-0 right-0 w-96 h-96 bg-brand/10 rounded-full blur-3xl"></div>
+      <div
+        class="absolute bottom-0 left-0 w-72 h-72 bg-brand/10 rounded-full blur-3xl"></div>
+      <div
+        class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div
+          class="inline-flex items-center bg-brand/10 border border-brand/30 rounded-full px-4 py-2 mb-6">
+          <span class="text-brand font-semibold text-sm"><i
+              class="fas fa-envelope mr-2"></i>Newsletter</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6">
+          Stay Ahead of the <span class="text-brand">Curve</span>
+        </h2>
+        <p class="text-white/60 text-lg mb-10 max-w-2xl mx-auto">
+          Subscribe to our newsletter and get the latest insights, tips, and
+          exclusive content delivered straight to your inbox.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+          <input type="email" placeholder="Enter your email address"
+            class="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 text-lg">
+          <button type="submit"
+            class="red-gradient text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:shadow-red-500/30 transition-all transform hover:scale-105 whitespace-nowrap">
+            Subscribe <i class="fas fa-paper-plane ml-2"></i>
+          </button>
+        </form>
+        <p class="text-white/30 text-sm mt-4"><i class="fas fa-lock mr-1"></i>
+          We respect your privacy. Unsubscribe anytime.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BACK TO TOP BUTTON ===================== -->
+    <button id="backToTop"
+      class="fixed bottom-8 right-8 w-14 h-14 red-gradient text-white rounded-full shadow-2xl flex items-center justify-center text-xl opacity-0 invisible transition-all duration-300 hover:scale-110 hover:shadow-red-500/40 z-50">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+ <input type="text" id="search-input" placeholder="Search...">
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        });
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTop.classList.remove('opacity-0', 'invisible');
+            backToTop.classList.add('opacity-100', 'visible');
+        } else {
+            backToTop.classList.add('opacity-0', 'invisible');
+            backToTop.classList.remove('opacity-100', 'visible');
+        }
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            navbar.classList.add('shadow-2xl');
+        } else {
+            navbar.classList.remove('shadow-2xl');
+        }
+    });
+
+    // Animate skill bars on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+                    bar.style.width = bar.style.width;
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.skill-bar').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = width; }, 500);
+    });
+
+    // Fade in animation on scroll
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-hover, .blog-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        fadeObserver.observe(el);
+    });
+
+
+
+ 
+ const searchInput = document.getElementById('search-input');
+
+const debouncedSearch = _.debounce(() => {
+    console.log("Searching for:", searchInput.value);
+}, 900);
+
+searchInput.addEventListener('input', debouncedSearch);
+
+
+</script>
+
+  </body>
+</html>
