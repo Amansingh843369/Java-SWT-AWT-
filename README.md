@@ -21,7 +21,7 @@ Conversation with Gemini
         <!-- <div class="text-box">
 
         <img src="images/Bbaaniz/speciality.png" alt="Description of the image" style="width: 100%; height: auto;">
-
+      
       </div> -->
 
 
