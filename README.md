@@ -1,5 +1,5 @@
 
-Conversation with Gemini
+  
  <section class="section-side-image section-light clearfix">
 
       <div class="img-holder col-md-6  pull-left">
